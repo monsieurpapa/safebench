@@ -1,0 +1,402 @@
+{
+const S2={
+navLearn:["Learn","Apprendre"],navTutor:["AI tutor","Tuteur IA"],navTeam:["Team","Équipe"],navAccount:["Account","Compte"],navSignin:["Sign in","Connexion"],
+pitT:["The pit: your modules","La fosse : vos modules"],benches:["benches","gradins"],
+toolsT:["Practice on the job","S’entraîner sur le terrain"],
+tTutor:["Ask the AI tutor","Demander au tuteur IA"],tTutorD:["Questions about a clause, a hazard or a situation on site, answered in French or English.","Une question sur un article, un danger ou une situation sur site, en français ou en anglais."],
+ctaT:["Save your progress and earn a certificate","Enregistrez votre progression et obtenez un certificat"],
+ctaP:["A free account keeps your quiz results, gives you a certificate with a verification code when you finish a path, and lets your company follow your training.","Un compte gratuit garde vos résultats, vous donne un certificat avec code de vérification à la fin d’un parcours, et permet à votre entreprise de suivre votre formation."],
+ctaB:["Create free account","Créer un compte gratuit"],
+bizT:["For mining companies and contractors","Pour les sociétés minières et les sous-traitants"],
+bizP:["Create your company, share one invite code with your workers and contractors, and see who has completed which module and who holds a valid certificate.","Créez votre entreprise, partagez un code d’invitation avec vos travailleurs et sous-traitants, et voyez qui a terminé quel module et qui détient un certificat valide."],
+bizB:["Set up my company","Créer mon entreprise"],
+start:["Start","Commencer"],cont:["Continue","Continuer"],allDone:["Path complete","Parcours terminé"],
+of:["of","sur"],modsDone:["modules passed","modules réussis"],here:["You are here","Vous êtes ici"],
+lesson:["Lesson","Leçon"],prev:["Previous","Précédent"],next:["Next","Suivant"],toQuiz:["Take the quiz","Passer au quiz"],
+submit:["Submit answers","Valider les réponses"],retry:["Try again","Réessayer"],back:["← Back to the pit","← Retour à la fosse"],
+passed:["Passed. Saved to your record.","Réussi. Enregistré dans votre dossier."],needs:["You need 2 of 3 to pass. Read the explanations and try again.","Il faut 2 sur 3 pour réussir. Lisez les explications et réessayez."],
+quizSignin:["Sign in to take the quiz and save your result. The lessons stay free to read.","Connectez-vous pour passer le quiz et enregistrer votre résultat. Les leçons restent libres d’accès."],
+askAbout:["Ask the tutor about this module","Poser une question au tuteur sur ce module"],
+answerAll:["Answer every question first.","Répondez d’abord à toutes les questions."],
+newCert:["Certificate earned. View it","Certificat obtenu. Le voir"],
+signinT:["Sign in","Connexion"],signupT:["Create your account","Créer votre compte"],
+email:["Email","E-mail"],password:["Password (8 characters or more)","Mot de passe (8 caractères ou plus)"],passwordIn:["Password","Mot de passe"],name:["Full name (as it should appear on your certificate)","Nom complet (tel qu’il apparaîtra sur votre certificat)"],
+invite:["Company invite code (optional)","Code d’invitation de l’entreprise (facultatif)"],
+myPath:["My path","Mon parcours"],
+noAcc:["No account yet?","Pas encore de compte ?"],haveAcc:["Already have an account?","Vous avez déjà un compte ?"],
+teamT:["Your company","Votre entreprise"],createOrg:["Create a company","Créer une entreprise"],joinOrg:["Join with an invite code","Rejoindre avec un code"],
+orgName:["Company name","Nom de l’entreprise"],orgKind:["Type","Type"],
+kMine:["Mining company","Société minière"],kCon:["Contractor / subcontractor","Sous-traitant"],kTrain:["Training centre","Centre de formation"],kOther:["Other","Autre"],
+createB:["Create company","Créer l’entreprise"],joinB:["Join company","Rejoindre"],code:["Invite code","Code d’invitation"],
+inviteT:["Invite your people","Invitez votre personnel"],inviteP:["Workers enter this code when they sign up, or open the link below.","Les travailleurs saisissent ce code à l’inscription, ou ouvrent le lien ci-dessous."],
+copy:["Copy link","Copier le lien"],copied:["Copied","Copié"],newCode:["New code","Nouveau code"],
+members:["Members","Membres"],certified:["Certified","Certifiés"],avg:["Average progress","Progression moyenne"],active7:["Active this week","Actifs cette semaine"],
+colName:["Name","Nom"],colPath:["Path","Parcours"],colProg:["Progress","Progression"],colCert:["Certificate","Certificat"],colLast:["Last active","Dernière activité"],colRole:["Role","Rôle"],
+agent:["Safety agent","Agent de sécurité"],contractor:["Contractor","Sous-traitant"],
+admin:["Admin","Admin"],member:["Member","Membre"],makeAdmin:["Make admin","Nommer admin"],makeMember:["Make member","Rendre membre"],remove:["Remove","Retirer"],
+none:["None","Aucun"],never:["Never","Jamais"],
+memberOf:["You are a member of","Vous êtes membre de"],leave:["Leave company","Quitter l’entreprise"],
+memberNote:["Your company admin can see your module results and certificates.","L’administrateur de votre entreprise voit vos résultats et certificats."],
+accountT:["Your account","Votre compte"],save:["Save","Enregistrer"],saved:["Saved","Enregistré"],signout:["Sign out","Se déconnecter"],
+certsT:["Your certificates","Vos certificats"],noCerts:["None yet. Pass every module of a path to earn one.","Aucun pour l’instant. Réussissez tous les modules d’un parcours pour en obtenir un."],
+view:["View","Voir"],
+certT:["Certificate of completion","Certificat de réussite"],certFor:["This certifies that","Ceci certifie que"],
+certDid:["has completed the SafeBench","a terminé le parcours SafeBench"],certPath:["learning path in occupational health and safety for mining, structured on ISO 45001:2018.","en santé et sécurité au travail dans les mines, structuré selon l’ISO 45001:2018."],
+certOrg:["Company","Entreprise"],certDate:["Issued","Délivré le"],certCode:["Verification code","Code de vérification"],certVerify:["Check it at","Vérifiez-le sur"],
+certNote:["This is a training record from SafeBench. It is not an ISO certification and not a licence issued by DRC authorities.","Ceci est une attestation de formation SafeBench. Ce n’est ni une certification ISO ni un agrément délivré par les autorités congolaises."],
+print:["Print or save as PDF","Imprimer ou enregistrer en PDF"],certMissing:["No certificate matches this code.","Aucun certificat ne correspond à ce code."],
+tutorT:["AI safety tutor","Tuteur sécurité IA"],tutorP:["Ask about a clause, a hazard, or a situation on site. Answers are for learning: for a live danger, stop the work and alert your supervisor first.","Posez une question sur un article, un danger ou une situation sur site. Les réponses servent à apprendre : en cas de danger immédiat, arrêtez le travail et alertez d’abord votre superviseur."],
+tutorCtx:["Module in focus","Module concerné"],anyMod:["Any topic","Tous les sujets"],ask:["Ask","Envoyer"],
+tutorPh:["Type your question…","Écrivez votre question…"],thinking:["Thinking…","Réflexion…"],left:["questions left today","questions restantes aujourd’hui"],
+tutorOff:["The AI tutor is not switched on yet on this server.","Le tuteur IA n’est pas encore activé sur ce serveur."],
+tutorSignin:["Sign in to use the AI tutor.","Connectez-vous pour utiliser le tuteur IA."],
+sug1:["What is the difference between a hazard and a risk? Give a mining example.","Quelle est la différence entre un danger et un risque ? Donnez un exemple minier."],
+sug2:["A contractor wants to start without induction. What should I do?","Un sous-traitant veut commencer sans induction. Que dois-je faire ?"],
+sug3:["Quiz me with one question on the hierarchy of controls.","Pose-moi une question sur la hiérarchie des mesures."],
+sug4:["How do I run a 5 Whys investigation on a near-miss?","Comment mener une analyse des 5 pourquoi sur un presque-accident ?"],
+copyNote:["Lessons explain the requirements in plain words and point to clause numbers. They do not reproduce the ISO text: get the official standard from ISO or your national standards body. DRC law references are for study; always check the current official text.","Les leçons expliquent les exigences avec des mots simples et renvoient aux numéros d’articles. Elles ne reproduisent pas le texte ISO : procurez-vous la norme officielle auprès de l’ISO ou de votre organisme national. Les références au droit congolais servent à l’étude ; vérifiez toujours le texte officiel en vigueur."],
+reset:["Reset","Recommencer"],check:["Check my order","Vérifier mon ordre"],flip:["Tap to flip","Touchez pour retourner"],
+heroP:["Short lessons built on the structure of ISO 45001, applied to open-pit and underground mining in the DRC. Pick your path, then work down the pit one bench at a time.","Des leçons courtes construites sur la structure de l’ISO 45001, appliquées aux mines à ciel ouvert et souterraines en RDC. Choisissez votre parcours, puis descendez la fosse gradin par gradin."],
+E_signin:["Please sign in.","Veuillez vous connecter."],E_bad_login:["Email or password is wrong.","E-mail ou mot de passe incorrect."],E_email_taken:["An account with this email already exists.","Un compte existe déjà avec cet e-mail."],
+E_password_short:["Password must be at least 8 characters.","Le mot de passe doit faire au moins 8 caractères."],E_email_invalid:["Enter a valid email.","Saisissez un e-mail valide."],E_name_required:["Enter a name.","Saisissez un nom."],
+E_invite_invalid:["This invite code does not exist.","Ce code d’invitation n’existe pas."],E_already_in_org:["You already belong to a company.","Vous appartenez déjà à une entreprise."],
+E_last_admin:["Make another member admin before you leave.","Nommez un autre membre admin avant de partir."],E_too_many:["Too many attempts. Wait a few minutes.","Trop de tentatives. Patientez quelques minutes."],
+E_daily_limit:["You have used today’s tutor questions. Come back tomorrow.","Vous avez utilisé les questions du jour. Revenez demain."],E_ai_error:["The tutor could not answer just now. Try again.","Le tuteur n’a pas pu répondre. Réessayez."],
+E_ai_off:["The AI tutor is not switched on yet.","Le tuteur IA n’est pas encore activé."],E_network:["Connection problem. Check your network and try again.","Problème de connexion. Vérifiez votre réseau et réessayez."]
+};
+const $=id=>document.getElementById(id);
+const app=$("app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st={lang:"en",path:"agent",user:null,passed:[],certs:[],modules:[],ai:false,loaded:false};
+try{const s=JSON.parse(localStorage.getItem("safebench-prefs")||"null");if(s){if(s.lang)st.lang=s.lang;if(s.path)st.path=s.path}}catch(e){}
+const savePrefs=()=>{try{localStorage.setItem("safebench-prefs",JSON.stringify({lang:st.lang,path:st.path}))}catch(e){}};
+const li=()=>st.lang==="fr"?1:0;
+const L=a=>Array.isArray(a)?a[li()]:a;
+const t=k=>S2[k]?S2[k][li()]:(window.T&&T[k]?T[k][li()]:k);
+const fmtDate=d=>d?new Date(d).toLocaleDateString(st.lang==="fr"?"fr-FR":"en-GB",{day:"numeric",month:"short",year:"numeric"}):t("never");
+
+async function api(method,url,body){
+let r;
+try{r=await fetch(url,{method,headers:body?{"content-type":"application/json"}:{},body:body?JSON.stringify(body):undefined,credentials:"same-origin"})}catch(e){throw{error:"network"}}
+const data=await r.json().catch(()=>({}));
+if(!r.ok)throw{error:data.error||"server_error",status:r.status};
+return data;
+}
+const errText=e=>S2["E_"+(e&&e.error)]?t("E_"+e.error):(st.lang==="fr"?"Une erreur est survenue.":"Something went wrong.");
+
+async function loadModules(){st.modules=await api("GET","/api/modules?path="+st.path)}
+async function loadMe(){
+try{const me=await api("GET","/api/me");st.user=me.user;st.passed=me.passed;st.certs=me.certificates;st.lang=me.user.lang;st.path=me.user.path}
+catch(e){st.user=null;st.passed=[];st.certs=[]}
+}
+
+/* ---------- header ---------- */
+function header(view){
+document.documentElement.lang=st.lang;
+$("l-en").setAttribute("aria-pressed",st.lang==="en");$("l-fr").setAttribute("aria-pressed",st.lang==="fr");
+const links=[["home",t("navLearn")]];
+if(st.ai)links.push(["tutor",t("navTutor")]);
+if(st.user){links.push(["team",t("navTeam")]);links.push(["account",t("navAccount")])}else links.push(["signin",t("navSignin")]);
+const cur={module:"home",risk:"home",hier:"home",field:"home",cards:"home",signup:"signin",cert:"account"}[view]||view;
+$("nav").innerHTML=links.map(([h,l])=>`<a href="#${h}" ${cur===h?'aria-current="page"':""}>${esc(l)}</a>`).join("");
+$("hero").classList.toggle("hide",view!=="home");
+$("heroT").textContent=t("heroT");$("heroP").textContent=t("heroP");
+$("p-agent").textContent=t("pAgent");$("p-con").textContent=t("pCon");
+$("p-agent").setAttribute("aria-pressed",st.path==="agent");$("p-con").setAttribute("aria-pressed",st.path==="contractor");
+$("progL").textContent=t("progL");
+const ms=st.modules,n=ms.filter(m=>st.passed.includes(m.id)).length,p=ms.length?Math.round(n/ms.length*100):0;
+$("pct").textContent=p+"%";$("meter").style.width=p+"%";
+$("progTxt").textContent=st.user?`${n} ${t("of")} ${ms.length} ${t("modsDone")}`:(st.lang==="fr"?"Connectez-vous pour enregistrer votre progression.":"Sign in to save your progress.");
+const next=ms.find(m=>!st.passed.includes(m.id));
+$("cont").textContent=next?(n?t("cont"):t("start")):t("allDone");
+$("cont").disabled=!next;
+}
+
+/* ---------- home ---------- */
+function vHome(){
+const ms=st.modules,next=ms.find(m=>!st.passed.includes(m.id));
+const truck=`<svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><path d="M2 4h18v9H2z" fill="#f2c94c"/><path d="M20 7h8l4 6H20z" fill="#e08850"/><circle cx="8" cy="16" r="3.5" fill="#14201c"/><circle cx="26" cy="16" r="3.5" fill="#14201c"/></svg>`;
+const tools=[
+["risk",`<svg viewBox="0 0 56 40" aria-hidden="true"><g fill="var(--ok)"><rect x="0" y="28" width="10" height="10"/><rect x="12" y="28" width="10" height="10"/></g><g fill="#e8b23a"><rect x="24" y="28" width="10" height="10"/><rect x="12" y="16" width="10" height="10"/></g><g fill="var(--red)"><rect x="36" y="4" width="10" height="10"/><rect x="24" y="4" width="10" height="10"/><rect x="36" y="16" width="10" height="10"/></g></svg>`,"tRisk","tRiskD"],
+["hier",`<svg viewBox="0 0 56 40" aria-hidden="true"><path d="M4 4h48l-6 7H10z" fill="var(--ok)"/><path d="M10 13h36l-5 7H15z" fill="var(--mal2)"/><path d="M15 22h26l-4 7H19z" fill="#e8b23a"/><path d="M19 31h18l-3 7H22z" fill="var(--red)"/></svg>`,"tHier","tHierD"],
+["field",`<svg viewBox="0 0 56 40" aria-hidden="true"><path d="M28 2 54 38H2z" fill="#f2c94c"/><path d="M26 14h4v13h-4zM26 30h4v4h-4z" fill="#14201c"/></svg>`,"tField","tFieldD"],
+["cards",`<svg viewBox="0 0 56 40" aria-hidden="true"><rect x="10" y="6" width="38" height="28" rx="4" fill="var(--mal2)"/><rect x="4" y="10" width="38" height="28" rx="4" fill="var(--cu)"/></svg>`,"tCards","tCardsD"]];
+if(st.ai)tools.unshift(["tutor",`<svg viewBox="0 0 56 40" aria-hidden="true"><path d="M4 6h40a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H20l-9 8v-8H4z" fill="#eef6f1"/><circle cx="16" cy="18" r="3" fill="#0f4a3c"/><circle cx="26" cy="18" r="3" fill="#0f4a3c"/><circle cx="36" cy="18" r="3" fill="#0f4a3c"/></svg>`,"tTutor","tTutorD"]);
+app.innerHTML=`<div class="wrap">
+<div class="sechead"><h2>${t("pitT")}</h2><span class="muted">${ms.length} ${t("benches")}</span></div>
+<ol class="pit">${ms.map((m,i)=>{const d=st.passed.includes(m.id);return `<li class="bench${d?" done":""}" style="--d:${i}"><button data-mod="${m.id}"><span class="num">${d?"✓":i+1}</span><span><h3>${esc(L(m.t))}</h3><small>${esc(L(m.s))}</small></span>${next&&next.id===m.id?`<span class="here">${truck}${t("here")}</span>`:""}</button></li>`}).join("")}</ol>
+<p class="note">${t("copyNote")}</p>
+<div class="sechead" style="margin-top:36px"><h2>${t("toolsT")}</h2></div>
+<div class="tools">${tools.map(([g,svg,a,b])=>`<button class="tool${g==="tutor"?" ai":""}" data-go="${g}">${svg}<h3>${t(a)}</h3><span class="muted">${t(b)}</span></button>`).join("")}</div>
+${st.user?"":`<div class="tools" style="margin-top:36px">
+<div class="panel"><h3 style="font-size:22px">${t("ctaT")}</h3><p>${t("ctaP")}</p><a class="btnlink btn" href="#signup">${t("ctaB")}</a></div>
+<div class="panel"><h3 style="font-size:22px">${t("bizT")}</h3><p>${t("bizP")}</p><a class="btnlink" href="#signup">${t("bizB")}</a></div></div>`}
+</div>`;
+}
+
+/* ---------- module ---------- */
+let ms={id:null,mode:"l",step:0,picks:[],res:null,err:""};
+function vModule(id){
+const m=st.modules.find(x=>x.id===id);
+if(!m){app.innerHTML=`<div class="view"><a class="btnlink back" href="#home">${t("back")}</a></div>`;return}
+if(ms.id!==id)ms={id,mode:"l",step:0,picks:[],res:null,err:""};
+const idx=st.modules.indexOf(m)+1;
+let h=`<div class="view"><a class="btnlink back" href="#home">${t("back")}</a><div class="crumb">${idx}. ${esc(L(m.s))}</div><h2>${esc(L(m.t))}</h2>`;
+if(ms.mode==="l"){
+const c=m.c[ms.step],body=L(c[1]);
+h+=`<div class="steps">${m.c.map((_,i)=>`<i class="${i<=ms.step?"on":""}"></i>`).join("")}<i></i></div>
+<article class="panel lesson"><div class="muted" style="font-size:14px">${t("lesson")} ${ms.step+1}/${m.c.length}</div><h3>${esc(L(c[0]))}</h3><div>${body.startsWith("<")?body:"<p>"+body+"</p>"}</div><span class="ref">ISO 45001 · ${esc(c[2])}</span></article>
+<div class="row"><button id="mPrev" ${ms.step?"":"disabled"}>${t("prev")}</button>${ms.step<m.c.length-1?`<button class="btn" id="mNext">${t("next")}</button>`:`<button class="btn" id="mQuiz">${t("toQuiz")}</button>`}</div>`;
+if(st.ai)h+=`<p style="margin-top:20px"><a href="#tutor" data-tutormod="${m.id}">${t("askAbout")} →</a></p>`;
+}else{
+h+=`<div class="steps">${m.c.map(()=>`<i class="on"></i>`).join("")}<i class="on"></i></div>`;
+if(!st.user){h+=`<div class="panel"><p>${t("quizSignin")}</p><div class="row"><a class="btnlink btn" href="#signin">${t("navSignin")}</a><a class="btnlink" href="#signup">${t("ctaB")}</a></div></div>`}
+else{
+const r=ms.res;
+h+=m.q.map((q,qi)=>`<div class="q"><h3>${qi+1}. ${esc(L(q[0]))}</h3><div class="opts">${q[1].map((o,oi)=>{let cls="";if(r){cls=oi===r.results[qi].answer?"right":(oi===ms.picks[qi]?"wrong":"")}return `<button data-q="${qi}" data-o="${oi}" class="${cls}" aria-pressed="${ms.picks[qi]===oi}" ${r?"disabled":""}>${esc(L(o))}</button>`}).join("")}</div>${r?`<div class="why">${esc(L(r.results[qi].why))}</div>`:""}</div>`).join("");
+if(!r)h+=`<div class="err">${esc(ms.err)}</div><div class="row"><span></span><button class="btn" id="mSubmit">${t("submit")}</button></div>`;
+else h+=`<div class="panel"><div class="score">${r.score}/${r.total}</div><p>${r.passed?t("passed"):t("needs")}</p>${r.issued&&r.issued.length?r.issued.map(c=>`<p><a class="btnlink btn" href="#cert-${esc(c.code)}">${t("newCert")} →</a></p>`).join(""):""}<div class="row"><button id="mRetry">${t("retry")}</button>${r.passed?`<a class="btnlink btn" href="#home">${t("back")}</a>`:""}</div></div>`;
+}
+}
+app.innerHTML=h+"</div>";
+}
+
+/* ---------- practice tools ---------- */
+let rk={l:4,s:5,label:RISKP[0][0]};
+function vRisk(){
+let g="";
+for(let s=5;s>=1;s--){g+=`<div class="h">${s}</div>`;for(let l=1;l<=5;l++){const v=l*s,b=BANDS.find(x=>v<=x[0]),sel=rk.l===l&&rk.s===s;g+=`<button class="cell${sel?" sel":""}" data-l="${l}" data-s="${s}" style="background:color-mix(in srgb,${b[1]} ${sel?100:55}%,var(--bg));${v>16?"color:#fff":""}" aria-label="${l} × ${s} = ${v}">${v}</button>`}}
+g+=`<div></div>`+[1,2,3,4,5].map(l=>`<div class="h">${l}</div>`).join("");
+const v=rk.l*rk.s,b=BANDS.find(x=>v<=x[0]);
+app.innerHTML=`<div class="wrap"><a class="btnlink back" href="#home">${t("back")}</a><div class="crumb">${t("tRisk")}</div><h2 style="font-size:clamp(28px,4vw,40px);margin:4px 0 12px">${t("riskT")}</h2><p class="muted">${t("riskP")}</p>
+<div class="presets">${RISKP.map((p,i)=>`<button data-rp="${i}">${esc(L(p[0]))}</button>`).join("")}</div>
+<div class="mxwrap"><div><div class="mx">${g}</div><div class="axis">${t("axis")}</div></div>
+<div class="verdict" style="background:${b[1]}"><div style="opacity:.85">${rk.label?esc(L(rk.label)):""}</div><div class="big">${v}</div><h3 style="font-size:26px;margin:6px 0">${L(b[2])}</h3><p style="margin:0">${L(b[3])}</p></div></div></div>`;
+}
+let hs=null;
+const shuffle=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
+const newHier=i=>{hs={i,pick:[],shuf:shuffle(HZ[i].o.map((_,k)=>k)),checked:false}};
+function vHier(){
+if(!hs)newHier(0);
+const z=HZ[hs.i];
+let h=`<div class="view"><a class="btnlink back" href="#home">${t("back")}</a><div class="crumb">${t("tHier")}</div><h2>${t("hierT")}</h2><p class="muted">${t("hierP")}</p>
+<div class="presets">${HZ.map((x,i)=>`<button data-hz="${i}" ${i===hs.i?'class="btn"':""}>${esc(L(x.h).split(" ").slice(0,4).join(" "))}…</button>`).join("")}</div>
+<div class="panel"><h3 style="font-size:20px">${esc(L(z.h))}</h3><div class="slots">`;
+h+=LV.map((lv,k)=>{const p=hs.pick[k];const cls=hs.checked&&p!==undefined?(z.o[p][1]===k?" ok":" no"):"";return `<div class="slot${cls}"><b>${k+1}. ${L(lv)}</b><span>${p!==undefined?esc(L(z.o[p][0])):""}</span></div>`}).join("");
+h+=`</div><div class="pool">${hs.shuf.filter(k=>!hs.pick.includes(k)).map(k=>`<button data-hp="${k}">${esc(L(z.o[k][0]))}</button>`).join("")}</div>
+<div class="row"><button id="hReset">${t("reset")}</button>${hs.pick.length===5&&!hs.checked?`<button class="btn" id="hCheck">${t("check")}</button>`:""}</div>`;
+if(hs.checked){const sc=hs.pick.filter((p,k)=>z.o[p][1]===k).length;h+=`<div class="why"><b>${sc}/5</b> · ${sc===5?(st.lang==="fr"?"Parfait. Sur site, on combine souvent plusieurs niveaux.":"Perfect. On site you would usually combine several levels."):(st.lang==="fr"?"Les cases rouges sont mal placées. La mesure supprime-t-elle le danger, le réduit-elle à la source, isole-t-elle les gens, dépend-elle d’une règle, ou d’un équipement porté ?":"Red slots are misplaced. Does it remove the hazard, reduce it at source, isolate people, rely on a rule, or rely on something worn?")}</div>`}
+app.innerHTML=h+"</div></div>";
+}
+let fs={i:0,a:null};
+function vField(){
+const f=FD[fs.i];
+let h=`<div class="view"><a class="btnlink back" href="#home">${t("back")}</a><div class="crumb">${t("tField")}</div><h2>${t("fieldT")}</h2><div class="steps">${FD.map((_,i)=>`<i class="${i<=fs.i?"on":""}"></i>`).join("")}</div><div class="panel"><div class="muted" style="font-size:14px">${fs.i+1}/${FD.length}</div><h3 style="font-size:21px;margin:6px 0 14px">${esc(L(f.s))}</h3><div class="opts">${f.o.map((o,oi)=>`<button data-fo="${oi}" class="${fs.a===null?"":o[1]===2?"right":oi===fs.a?"wrong":""}" ${fs.a===null?"":"disabled"}>${esc(L(o[0]))}</button>`).join("")}</div>`;
+if(fs.a!==null){const g=f.o[fs.a][1];h+=`<div class="why"><b>${g===2?(st.lang==="fr"?"Bonne décision.":"Right call."):g===1?(st.lang==="fr"?"Pas suffisant.":"Not enough."):(st.lang==="fr"?"Dangereux.":"Unsafe.")}</b> ${esc(L(f.x))}</div>`}
+h+=`</div><div class="row"><button id="fPrev" ${fs.i?"":"disabled"}>${t("prev")}</button><button class="btn" id="fNext" ${fs.i<FD.length-1?"":"disabled"}>${t("next")}</button></div></div>`;
+app.innerHTML=h;
+}
+let cs={i:0,f:false};
+function vCards(){
+const c=FC[cs.i];
+app.innerHTML=`<div class="view"><a class="btnlink back" href="#home">${t("back")}</a><div class="crumb">${t("tCards")}</div><h2>${t("cardsT")}</h2><button class="fc${cs.f?" flipped":""}" id="fcBtn">${cs.f?`<p>${esc(L(c[1]))}</p>`:`<span><h3>${esc(L(c[0]))}</h3><span style="opacity:.75;font-size:15px">${t("flip")}</span></span>`}</button><div class="row"><button id="cPrev">${t("prev")}</button><span class="muted">${cs.i+1}/${FC.length}</span><button class="btn" id="cNext">${t("next")}</button></div></div>`;
+}
+
+/* ---------- auth ---------- */
+const pathSeg=sel=>`<div class="seg" role="group">${["agent","contractor"].map(p=>`<button type="button" data-pathpick="${p}" aria-pressed="${sel===p}">${t(p)}</button>`).join("")}</div>`;
+let pendingInvite="";
+function vSignin(){
+app.innerHTML=`<div class="view"><h2>${t("signinT")}</h2><form class="panel" id="fSignin" novalidate>
+<label for="si-email">${t("email")}</label><input id="si-email" type="email" autocomplete="email" required>
+<label for="si-pw">${t("passwordIn")}</label><input id="si-pw" type="password" autocomplete="current-password" required>
+<div class="err" id="si-err"></div><div class="row"><a href="#signup">${t("noAcc")}</a><button class="btn">${t("signinT")}</button></div></form></div>`;
+}
+let suPath=null;
+function vSignup(){
+suPath=suPath||st.path;
+app.innerHTML=`<div class="view"><h2>${t("signupT")}</h2><form class="panel" id="fSignup" novalidate>
+<label for="su-name">${t("name")}</label><input id="su-name" autocomplete="name" required maxlength="80">
+<label for="su-email">${t("email")}</label><input id="su-email" type="email" autocomplete="email" required>
+<label for="su-pw">${t("password")}</label><input id="su-pw" type="password" autocomplete="new-password" minlength="8" required>
+<label>${t("myPath")}</label>${pathSeg(suPath)}
+<label for="su-inv">${t("invite")}</label><input id="su-inv" autocomplete="off" maxlength="20" value="${esc(pendingInvite)}" style="text-transform:uppercase">
+<div class="err" id="su-err"></div><div class="row"><a href="#signin">${t("haveAcc")}</a><button class="btn">${t("ctaB")}</button></div></form></div>`;
+}
+
+/* ---------- team ---------- */
+async function vTeam(){
+if(!st.user){location.hash="#signin";return}
+const u=st.user;
+if(!u.org_id){
+app.innerHTML=`<div class="wrap"><h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:18px">${t("teamT")}</h2><div class="authgrid">
+<form class="panel" id="fOrg" novalidate><h3 style="font-size:22px">${t("createOrg")}</h3><p class="muted">${t("bizP")}</p>
+<label for="o-name">${t("orgName")}</label><input id="o-name" maxlength="120" required>
+<label for="o-kind">${t("orgKind")}</label><select id="o-kind"><option value="mine">${t("kMine")}</option><option value="contractor">${t("kCon")}</option><option value="training">${t("kTrain")}</option><option value="other">${t("kOther")}</option></select>
+<div class="err" id="o-err"></div><button class="btn" style="margin-top:6px">${t("createB")}</button></form>
+<form class="panel" id="fJoin" novalidate><h3 style="font-size:22px">${t("joinOrg")}</h3>
+<label for="j-code">${t("code")}</label><input id="j-code" maxlength="20" value="${esc(pendingInvite)}" style="text-transform:uppercase">
+<div class="err" id="j-err"></div><button class="btn" style="margin-top:6px">${t("joinB")}</button></form></div></div>`;
+return;
+}
+if(u.role!=="admin"){
+app.innerHTML=`<div class="view"><h2>${t("teamT")}</h2><div class="panel"><p>${t("memberOf")}</p><h3 style="font-size:28px">${esc(u.org_name)}</h3><p class="muted">${t("memberNote")}</p><div class="err" id="lv-err"></div><button id="leave">${t("leave")}</button></div></div>`;
+return;
+}
+app.innerHTML=`<div class="wrap"><p class="muted">${t("thinking")}</p></div>`;
+let d;try{d=await api("GET","/api/orgs/team")}catch(e){app.innerHTML=`<div class="view"><p class="err">${errText(e)}</p></div>`;return}
+const req=d.required,mem=d.members;
+const pct=m=>{const r=req[m.path]||[];return r.length?Math.round(r.filter(x=>m.passed.includes(x)).length/r.length*100):0};
+const certOf=m=>(m.certs||[]).find(c=>c.path===m.path);
+const avg=mem.length?Math.round(mem.reduce((a,m)=>a+pct(m),0)/mem.length):0;
+const wk=mem.filter(m=>m.last_seen&&Date.now()-new Date(m.last_seen)<7*864e5).length;
+const link=location.origin+"/#join-"+d.org.invite_code;
+app.innerHTML=`<div class="wrap">
+<div class="sechead"><h2>${esc(d.org.name)}</h2><span class="muted">${t({mine:"kMine",contractor:"kCon",training:"kTrain",other:"kOther"}[d.org.kind]||"kOther")}</span></div>
+<div class="stats"><div class="stat"><b>${mem.length}</b>${t("members")}</div><div class="stat"><b>${mem.filter(certOf).length}</b>${t("certified")}</div><div class="stat"><b>${avg}%</b>${t("avg")}</div><div class="stat"><b>${wk}</b>${t("active7")}</div></div>
+<div class="panel" style="margin-bottom:22px"><h3 style="font-size:22px">${t("inviteT")}</h3><p class="muted" style="margin:6px 0">${t("inviteP")}</p>
+<div class="row" style="margin-top:6px"><span class="code">${esc(d.org.invite_code)}</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button id="copyLink" data-link="${esc(link)}">${t("copy")}</button><button id="newCode">${t("newCode")}</button></span></div>
+<p style="font-size:14px;overflow-wrap:anywhere" class="muted">${esc(link)}</p></div>
+<div class="scroll"><table class="stack"><thead><tr><th>${t("colName")}</th><th>${t("colPath")}</th><th>${t("colProg")}</th><th>${t("colCert")}</th><th>${t("colLast")}</th><th>${t("colRole")}</th><th></th></tr></thead><tbody>
+${mem.map(m=>{const p=pct(m),c=certOf(m),me=m.id===st.user.id;return `<tr><td data-l="${t("colName")}"><b>${esc(m.name)}</b><br><span class="muted" style="font-size:14px">${esc(m.email)}</span></td><td data-l="${t("colPath")}">${t(m.path)}</td><td data-l="${t("colProg")}"><span style="display:flex;gap:8px;align-items:center"><span class="minibar"><i style="width:${p}%"></i></span><span style="white-space:nowrap">${p}%</span></span></td><td data-l="${t("colCert")}">${c?`<a class="pill" href="#cert-${esc(c.code)}">${esc(c.code)}</a>`:`<span class="pill no">${t("none")}</span>`}</td><td data-l="${t("colLast")}" style="white-space:nowrap">${fmtDate(m.last_seen)}</td><td data-l="${t("colRole")}">${t(m.role)}</td><td>${me?"":`<span style="display:flex;gap:6px;flex-wrap:wrap"><button class="act" data-role="${m.id}" data-to="${m.role==="admin"?"member":"admin"}">${m.role==="admin"?t("makeMember"):t("makeAdmin")}</button><button class="act" data-rm="${m.id}">${t("remove")}</button></span>`}</td></tr>`}).join("")}
+</tbody></table></div><div class="err" id="t-err"></div>
+<p style="margin-top:18px"><button id="leave">${t("leave")}</button></p></div>`;
+}
+
+/* ---------- account ---------- */
+function vAccount(){
+if(!st.user){location.hash="#signin";return}
+app.innerHTML=`<div class="view"><h2>${t("accountT")}</h2><form class="panel" id="fAcc" novalidate>
+<label for="a-name">${t("name")}</label><input id="a-name" maxlength="80" value="${esc(st.user.name)}">
+<label>${t("myPath")}</label>${pathSeg(st.path)}
+<p class="muted" style="margin:14px 0 0">${esc(st.user.email)}${st.user.org_name?" · "+esc(st.user.org_name):""}</p>
+<div class="row"><span class="muted" id="a-msg"></span><button class="btn">${t("save")}</button></div></form>
+<h3 style="font-size:24px;margin:28px 0 12px">${t("certsT")}</h3>
+${st.certs.length?st.certs.map(c=>`<div class="panel row" style="margin:0 0 10px"><span><b>${t(c.path)}</b> · ${fmtDate(c.issued_at)}<br><span class="muted">${esc(c.code)}</span></span><a class="btnlink btn" href="#cert-${esc(c.code)}">${t("view")}</a></div>`).join(""):`<p class="muted">${t("noCerts")}</p>`}
+<p style="margin-top:28px"><button id="signout">${t("signout")}</button></p></div>`;
+}
+
+/* ---------- certificate ---------- */
+async function vCert(code){
+app.innerHTML=`<div class="view"><p class="muted">${t("thinking")}</p></div>`;
+let c;try{c=await api("GET","/api/certs/verify/"+encodeURIComponent(code))}catch(e){app.innerHTML=`<div class="view"><h2>${t("certT")}</h2><p class="err">${t("certMissing")}</p></div>`;return}
+const url=location.origin+"/#cert-"+c.code;
+app.innerHTML=`<div class="view" style="max-width:900px"><div class="cert"><svg width="56" height="56" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 22h24v4H3z" fill="#e08850"/><path d="M6 22a9 9 0 0 1 18 0" fill="#f2c94c"/><path d="M14 9h2v5h-2z" fill="#0f4a3c"/></svg>
+<h1>${t("certT")}</h1><p style="margin:18px 0 0">${t("certFor")}</p><div class="name">${esc(c.holder_name)}</div>
+<p style="max-width:52ch;margin:0 auto">${t("certDid")} <b>${t(c.path)}</b> ${t("certPath")}</p>
+<p style="margin-top:22px">${c.org_name?`${t("certOrg")}: <b>${esc(c.org_name)}</b> · `:""}${t("certDate")} ${fmtDate(c.issued_at)}</p>
+<p style="margin:18px 0 4px">${t("certCode")}</p><div class="vcode">${esc(c.code)}</div><p style="font-size:14px;margin-top:8px;overflow-wrap:anywhere">${t("certVerify")} ${esc(url)}</p>
+<p style="font-size:13px;color:#55635d;margin-top:18px">${t("certNote")}</p></div>
+<div class="row noprint"><a class="btnlink" href="#${st.user?"account":"home"}">← ${st.user?t("navAccount"):t("navLearn")}</a><button class="btn" id="print">${t("print")}</button></div></div>`;
+}
+
+/* ---------- tutor ---------- */
+const chat={msgs:[],mod:"",busy:false,left:null,err:""};
+function vTutor(){
+let h=`<div class="view"><h2>${t("tutorT")}</h2><p class="muted">${t("tutorP")}</p>`;
+if(!st.ai){app.innerHTML=h+`<div class="panel">${t("tutorOff")}</div></div>`;return}
+if(!st.user){app.innerHTML=h+`<div class="panel"><p>${t("tutorSignin")}</p><a class="btnlink btn" href="#signin">${t("navSignin")}</a></div></div>`;return}
+h+=`<label for="tmod">${t("tutorCtx")}</label><select id="tmod"><option value="">${t("anyMod")}</option>${st.modules.map(m=>`<option value="${m.id}" ${chat.mod===m.id?"selected":""}>${esc(L(m.t))}</option>`).join("")}</select>`;
+h+=`<div class="chat" id="chat">${chat.msgs.map(m=>`<div class="msg ${m.role==="user"?"u":"a"}">${esc(m.text)}</div>`).join("")}${chat.busy?`<div class="msg a muted">${t("thinking")}</div>`:""}</div>`;
+if(!chat.msgs.length)h+=`<div class="chips">${["sug1","sug2","sug3","sug4"].map(k=>`<button data-sug="${k}">${t(k)}</button>`).join("")}</div>`;
+h+=`<div class="err">${esc(chat.err)}</div><form class="ask" id="fAsk"><textarea id="tq" rows="2" placeholder="${t("tutorPh")}" maxlength="2000"></textarea><button class="btn" ${chat.busy?"disabled":""}>${t("ask")}</button></form>`;
+if(chat.left!==null)h+=`<p class="muted" style="font-size:14px">${chat.left} ${t("left")}</p>`;
+app.innerHTML=h+"</div>";
+const c=$("chat");if(c&&chat.msgs.length)c.lastElementChild.scrollIntoView({block:"nearest"});
+}
+async function askTutor(q){
+q=q.trim();if(!q||chat.busy)return;
+chat.err="";chat.busy=true;chat.msgs.push({role:"user",text:q});vTutor();
+try{const r=await api("POST","/api/tutor",{question:q,history:chat.msgs.slice(0,-1),moduleId:chat.mod||undefined,lang:st.lang});chat.msgs.push({role:"assistant",text:r.answer});chat.left=r.left}
+catch(e){chat.err=errText(e);chat.msgs.pop()}
+chat.busy=false;if(location.hash==="#tutor")vTutor();
+}
+
+/* ---------- router ---------- */
+function route(){
+const h=decodeURIComponent(location.hash.slice(1));
+let view="home";
+if(h.startsWith("module-")){view="module";vModule(h.slice(7))}
+else if(h.startsWith("cert-")){view="cert";vCert(h.slice(5))}
+else if(h.startsWith("join-")){pendingInvite=h.slice(5).toUpperCase();location.replace("#"+(st.user?"team":"signup"));return}
+else if(h==="risk"){view=h;vRisk()}else if(h==="hier"){view=h;vHier()}else if(h==="field"){view=h;vField()}else if(h==="cards"){view=h;vCards()}
+else if(h==="signin"){view=h;st.user?location.replace("#account"):vSignin()}
+else if(h==="signup"){view=h;st.user?location.replace("#team"):vSignup()}
+else if(h==="team"){view=h;vTeam()}else if(h==="account"){view=h;vAccount()}else if(h==="tutor"){view=h;vTutor()}
+else vHome();
+header(view);
+if(!h.startsWith("module-"))window.scrollTo(0,0);
+}
+const go=h=>{if(location.hash==="#"+h)route();else location.hash="#"+h};
+
+async function afterAuth(user,dest){st.user=user;st.lang=user.lang;st.path=user.path;savePrefs();await loadMe();await loadModules();go(dest)}
+
+document.addEventListener("click",async e=>{
+const b=e.target.closest("button,a");if(!b)return;
+const id=b.id;
+if(b.dataset.go){go(b.dataset.go);return}
+if(b.dataset.tutormod){chat.mod=b.dataset.tutormod;return}
+if(b.dataset.mod){ms={id:b.dataset.mod,mode:"l",step:0,picks:[],res:null,err:""};go("module-"+b.dataset.mod);return}
+if(id==="l-en"||id==="l-fr"){st.lang=id==="l-fr"?"fr":"en";savePrefs();if(st.user)api("PATCH","/api/me",{lang:st.lang}).catch(()=>{});route();return}
+if(id==="p-agent"||id==="p-con"){st.path=id==="p-con"?"contractor":"agent";savePrefs();if(st.user)api("PATCH","/api/me",{path:st.path}).catch(()=>{});await loadModules();route();return}
+if(id==="cont"){const n=st.modules.find(m=>!st.passed.includes(m.id));if(n){ms={id:n.id,mode:"l",step:0,picks:[],res:null,err:""};go("module-"+n.id)}return}
+if(b.dataset.pathpick){if(location.hash==="#signup"){suPath=b.dataset.pathpick}else{st.path=b.dataset.pathpick}b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));return}
+// module
+if(id==="mPrev"){ms.step=Math.max(0,ms.step-1);vModule(ms.id);return}
+if(id==="mNext"){ms.step++;vModule(ms.id);return}
+if(id==="mQuiz"){ms.mode="q";ms.picks=[];ms.res=null;vModule(ms.id);window.scrollTo(0,0);return}
+if(id==="mRetry"){ms.picks=[];ms.res=null;vModule(ms.id);window.scrollTo(0,0);return}
+if(b.dataset.q!==undefined&&!ms.res){ms.picks[+b.dataset.q]=+b.dataset.o;vModule(ms.id);return}
+if(id==="mSubmit"){const m=st.modules.find(x=>x.id===ms.id);if(ms.picks.filter(x=>x!==undefined).length<m.q.length){ms.err=t("answerAll");vModule(ms.id);return}
+b.disabled=true;try{ms.res=await api("POST",`/api/modules/${ms.id}/attempt`,{answers:ms.picks});ms.err="";if(ms.res.passed&&!st.passed.includes(ms.id))st.passed.push(ms.id);if(ms.res.issued&&ms.res.issued.length)st.certs.push(...ms.res.issued)}catch(er){ms.err=errText(er)}vModule(ms.id);header("module");return}
+// tools
+if(b.dataset.rp!==undefined){const p=RISKP[+b.dataset.rp];rk={l:p[1],s:p[2],label:p[0]};vRisk();return}
+if(b.dataset.l){rk={l:+b.dataset.l,s:+b.dataset.s,label:null};vRisk();return}
+if(b.dataset.hz!==undefined){newHier(+b.dataset.hz);vHier();return}
+if(b.dataset.hp!==undefined){if(hs.pick.length<5&&!hs.checked){hs.pick.push(+b.dataset.hp);vHier()}return}
+if(id==="hReset"){newHier(hs.i);vHier();return}
+if(id==="hCheck"){hs.checked=true;vHier();return}
+if(b.dataset.fo!==undefined){fs.a=+b.dataset.fo;vField();return}
+if(id==="fPrev"){fs={i:fs.i-1,a:null};vField();return}
+if(id==="fNext"){fs={i:fs.i+1,a:null};vField();return}
+if(id==="fcBtn"){cs.f=!cs.f;vCards();return}
+if(id==="cPrev"){cs={i:(cs.i-1+FC.length)%FC.length,f:false};vCards();return}
+if(id==="cNext"){cs={i:(cs.i+1)%FC.length,f:false};vCards();return}
+// team
+if(id==="copyLink"){try{await navigator.clipboard.writeText(b.dataset.link);b.textContent=t("copied")}catch(er){}return}
+if(id==="newCode"){try{await api("POST","/api/orgs/code");vTeam()}catch(er){$("t-err").textContent=errText(er)}return}
+if(b.dataset.role){try{await api("PATCH","/api/orgs/members/"+b.dataset.role,{role:b.dataset.to});vTeam()}catch(er){$("t-err").textContent=errText(er)}return}
+if(b.dataset.rm){try{await api("DELETE","/api/orgs/members/"+b.dataset.rm);vTeam()}catch(er){$("t-err").textContent=errText(er)}return}
+if(id==="leave"){try{const r=await api("POST","/api/orgs/leave");st.user=r.user;route()}catch(er){const el=$("t-err")||$("lv-err");if(el)el.textContent=errText(er)}return}
+// account
+if(id==="signout"){await api("POST","/api/auth/logout").catch(()=>{});st.user=null;st.passed=[];st.certs=[];chat.msgs=[];go("home");return}
+if(id==="print"){window.print();return}
+// tutor
+if(b.dataset.sug){askTutor(t(b.dataset.sug));return}
+});
+document.addEventListener("change",e=>{if(e.target.id==="tmod")chat.mod=e.target.value});
+document.addEventListener("submit",async e=>{
+e.preventDefault();const f=e.target,btn=f.querySelector("button.btn");
+const val=id=>($(id)?$(id).value:"");
+const fail=(id,er)=>{$(id).textContent=errText(er);if(btn)btn.disabled=false};
+if(btn)btn.disabled=true;
+if(f.id==="fSignin"){try{const r=await api("POST","/api/auth/login",{email:val("si-email"),password:val("si-pw")});await afterAuth(r.user,"home")}catch(er){fail("si-err",er)}}
+if(f.id==="fSignup"){try{const r=await api("POST","/api/auth/signup",{name:val("su-name"),email:val("su-email"),password:val("su-pw"),path:suPath||st.path,lang:st.lang,invite:val("su-inv")});pendingInvite="";await afterAuth(r.user,r.user.org_id?"home":"team")}catch(er){fail("su-err",er)}}
+if(f.id==="fOrg"){try{const r=await api("POST","/api/orgs",{name:val("o-name"),kind:val("o-kind")});st.user=r.user;vTeam()}catch(er){fail("o-err",er)}}
+if(f.id==="fJoin"){try{const r=await api("POST","/api/orgs/join",{code:val("j-code")});st.user=r.user;pendingInvite="";vTeam()}catch(er){fail("j-err",er)}}
+if(f.id==="fAcc"){try{const r=await api("PATCH","/api/me",{name:val("a-name"),path:st.path});st.user=r.user;await loadModules();header("account");$("a-msg").textContent=t("saved");btn.disabled=false}catch(er){$("a-msg").textContent=errText(er);btn.disabled=false}}
+if(f.id==="fAsk"){const q=val("tq");if(btn)btn.disabled=false;askTutor(q)}
+});
+document.addEventListener("keydown",e=>{
+if(e.target.id==="tq"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();askTutor(e.target.value);return}
+if(location.hash==="#cards"){if(e.key==="ArrowRight"){cs={i:(cs.i+1)%FC.length,f:false};vCards()}if(e.key==="ArrowLeft"){cs={i:(cs.i-1+FC.length)%FC.length,f:false};vCards()}}
+});
+window.addEventListener("hashchange",route);
+
+(async()=>{
+try{st.ai=(await api("GET","/api/config")).ai}catch(e){}
+await loadMe();
+try{await loadModules()}catch(e){app.innerHTML=`<p class="err">${errText(e)}</p>`;return}
+st.loaded=true;
+route();
+})();
+}

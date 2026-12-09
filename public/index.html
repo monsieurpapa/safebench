@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SafeBench · Mine safety learning</title>
+<meta name="description" content="Bilingual (English/French) mine-safety learning built on the structure of ISO 45001: lessons, quizzes, field scenarios, an AI safety tutor, team tracking and verifiable certificates for mining companies, safety agents and contractors.">
+<meta name="theme-color" content="#0f4a3c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M3 22h24v4H3z' fill='%23e08850'/%3E%3Cpath d='M6 22a9 9 0 0 1 18 0' fill='%23f2c94c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top band" style="padding-bottom:clamp(16px,2.4vw,28px)">
+ <div class="wrap">
+  <div class="bar">
+   <a class="brand" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 22h24v4H3z" fill="#e08850"/><path d="M6 22a9 9 0 0 1 18 0" fill="#f2c94c"/><path d="M14 9h2v5h-2z" fill="#0f4a3c"/></svg>SafeBench</a>
+   <nav class="nav" id="nav" aria-label="Main"></nav>
+   <div class="lang" role="group" aria-label="Language"><button id="l-en" aria-pressed="true">EN</button><button id="l-fr" aria-pressed="false">FR</button></div>
+  </div>
+  <div class="hero" id="hero">
+   <div>
+    <h1 id="heroT">Learn mine safety the way a site runs it</h1>
+    <p id="heroP">Short lessons built on the structure of ISO 45001, applied to open-pit and underground mining in the DRC.</p>
+    <div class="paths" role="group" aria-label="Path"><button id="p-agent" aria-pressed="true">Safety agent path</button><button id="p-con" aria-pressed="false">Contractor path</button></div>
+   </div>
+   <div class="prog">
+    <div class="muted" id="progL">Your progress</div>
+    <div class="big" id="pct">0%</div>
+    <div class="meter"><i id="meter" style="width:0"></i></div>
+    <div id="progTxt" class="muted"></div>
+    <button class="btn" id="cont" style="margin-top:12px;width:100%">Start</button>
+   </div>
+  </div>
+ </div>
+</header>
+<main id="app" class="band"><p class="muted">Loading…</p></main>
+<script src="/tools-data.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
