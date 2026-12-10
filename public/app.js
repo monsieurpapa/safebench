@@ -62,7 +62,37 @@ E_password_short:["Password must be at least 8 characters.","Le mot de passe doi
 E_invite_invalid:["This invite code does not exist.","Ce code d’invitation n’existe pas."],E_already_in_org:["You already belong to a company.","Vous appartenez déjà à une entreprise."],
 E_last_admin:["Make another member admin before you leave.","Nommez un autre membre admin avant de partir."],E_too_many:["Too many attempts. Wait a few minutes.","Trop de tentatives. Patientez quelques minutes."],
 E_daily_limit:["You have used today’s tutor questions. Come back tomorrow.","Vous avez utilisé les questions du jour. Revenez demain."],E_ai_error:["The tutor could not answer just now. Try again.","Le tuteur n’a pas pu répondre. Réessayez."],
-E_ai_off:["The AI tutor is not switched on yet.","Le tuteur IA n’est pas encore activé."],E_network:["Connection problem. Check your network and try again.","Problème de connexion. Vérifiez votre réseau et réessayez."]
+E_ai_off:["The AI tutor is not switched on yet.","Le tuteur IA n’est pas encore activé."],
+E_reset_invalid:["This reset link is invalid or has expired. Ask for a new one.","Ce lien est invalide ou a expiré. Demandez-en un nouveau."],E_bad_current:["Current password is wrong.","Mot de passe actuel incorrect."],
+E_partner_invalid:["No company has this partner code.","Aucune entreprise n’a ce code partenaire."],E_already_linked:["You are already linked to this company.","Vous êtes déjà lié à cette entreprise."],
+E_not_self:["You can’t do that to your own account or company.","Impossible sur votre propre compte ou entreprise."],
+E_not_due:["Your certificate is still valid. The refresher opens 30 days before it expires.","Votre certificat est encore valide. Le recyclage ouvre 30 jours avant l’expiration."],E_no_cert:["You don’t have this certificate yet.","Vous n’avez pas encore ce certificat."],
+forgot:["Forgot your password?","Mot de passe oublié ?"],forgotT:["Reset your password","Réinitialiser le mot de passe"],
+forgotP:["Enter your email. If it matches an account, we send a link valid for one hour.","Saisissez votre e-mail. S’il correspond à un compte, nous envoyons un lien valable une heure."],
+sendLink:["Send reset link","Envoyer le lien"],
+forgotSent:["If an account exists for this email, a reset link is on its way. Check your inbox and spam folder.","Si un compte existe pour cet e-mail, un lien arrive. Vérifiez votre boîte de réception et vos spams."],
+forgotNoMail:["Email is not set up on this server yet. Ask your company admin to send you a reset link from the Team page.","L’e-mail n’est pas encore configuré sur ce serveur. Demandez à l’administrateur de votre entreprise un lien depuis la page Équipe."],
+forgotAdmin:["No access to your email? Your company admin can create a reset link from the Team page and send it to you by WhatsApp.","Pas d’accès à votre e-mail ? L’administrateur de votre entreprise peut créer un lien depuis la page Équipe et vous l’envoyer par WhatsApp."],
+resetT:["Choose a new password","Choisissez un nouveau mot de passe"],newPw:["New password (8 characters or more)","Nouveau mot de passe (8 caractères ou plus)"],setPw:["Save new password","Enregistrer le mot de passe"],
+curPw:["Current password","Mot de passe actuel"],pwT:["Change password","Changer le mot de passe"],pwDone:["Password changed. Your other devices are signed out.","Mot de passe modifié. Vos autres appareils sont déconnectés."],
+resetLink:["Reset link","Lien mot de passe"],resetLinkT:["Password reset link for","Lien de réinitialisation pour"],
+resetLinkP:["Valid for 24 hours, one use. Send it privately to this person only, for example by WhatsApp: anyone with the link can set the password.","Valable 24 heures, une seule fois. Envoyez-le en privé à cette seule personne, par exemple par WhatsApp : toute personne ayant le lien peut définir le mot de passe."],
+st_valid:["Valid","Valide"],st_expiring:["Expires soon","Expire bientôt"],st_expired:["Expired","Expiré"],st_none:["Not certified","Non certifié"],
+expires:["Expires","Expire le"],refreshB:["Take the refresher","Passer le recyclage"],refreshT:["Certificate refresher","Recyclage du certificat"],
+refreshP:["One question from each module. Score 75% or more to renew your certificate.","Une question par module. Obtenez 75 % ou plus pour renouveler votre certificat."],
+renewed:["Renewed. Your certificate is now valid until","Renouvelé. Votre certificat est maintenant valable jusqu’au"],refreshFail:["Not enough this time. Read the explanations, then try again.","Pas suffisant cette fois. Lisez les explications et réessayez."],
+bannerExp:["Your certificate has expired. Take the refresher to renew it.","Votre certificat a expiré. Passez le recyclage pour le renouveler."],bannerSoon:["Your certificate expires on","Votre certificat expire le"],
+checkT:["Certificate check","Vérification de certificat"],checkP:["Enter the code printed on the certificate, or scan its QR code with the phone camera.","Saisissez le code imprimé sur le certificat, ou scannez son QR code avec l’appareil photo."],checkB:["Check","Vérifier"],
+gate_valid:["Valid: training up to date","Valide : formation à jour"],gate_expiring:["Valid, but expires soon","Valide, mais expire bientôt"],gate_expired:["Expired: refresher needed before site access","Expiré : recyclage requis avant l’accès au site"],gate_none:["No certificate with this code. Do not accept it.","Aucun certificat avec ce code. Ne pas l’accepter."],
+checkAnother:["Check another code","Vérifier un autre code"],footerCheck:["Check a certificate","Vérifier un certificat"],
+partnerT:["Your partner code for contractors","Votre code partenaire pour les sous-traitants"],
+partnerP:["Give this code to the contractor companies working on your site. When they enter it on their Team page and you approve, you see whether each of their workers holds a valid certificate.","Donnez ce code aux sous-traitants de votre site. Quand ils le saisissent sur leur page Équipe et que vous approuvez, vous voyez si chacun de leurs travailleurs a un certificat valide."],
+contrT:["Contractors on your site","Sous-traitants sur votre site"],contrNone:["No contractor company linked yet. Share your partner code with them.","Aucun sous-traitant lié pour l’instant. Partagez votre code partenaire."],
+pendingT:["Waiting for your approval","En attente de votre approbation"],approve:["Approve","Approuver"],decline:["Decline","Refuser"],disconnect:["Disconnect","Déconnecter"],workers:["Workers","Travailleurs"],company:["Company","Entreprise"],
+minesT:["Mines and clients you work for","Mines et clients pour qui vous travaillez"],
+minesP:["Enter the partner code a mine gave you. Once they approve, they see your workers’ names, learning path and certificate status. They do not see emails or quiz answers.","Saisissez le code partenaire donné par la mine. Après approbation, elle voit les noms de vos travailleurs, leur parcours et l’état de leur certificat. Elle ne voit ni e-mails ni réponses aux quiz."],
+partnerCode:["Partner code","Code partenaire"],linkB:["Send request","Envoyer la demande"],pending:["Pending","En attente"],active:["Approved","Approuvé"],
+qrNote:["Scan to check this certificate","Scannez pour vérifier ce certificat"],details:["See workers","Voir les travailleurs"],E_network:["Connection problem. Check your network and try again.","Problème de connexion. Vérifiez votre réseau et réessayez."]
 };
 const $=id=>document.getElementById(id);
 const app=$("app");
@@ -73,6 +103,7 @@ const savePrefs=()=>{try{localStorage.setItem("safebench-prefs",JSON.stringify({
 const li=()=>st.lang==="fr"?1:0;
 const L=a=>Array.isArray(a)?a[li()]:a;
 const t=k=>S2[k]?S2[k][li()]:(window.T&&T[k]?T[k][li()]:k);
+const pill=s=>`<span class="pill ${s==="valid"?"":s==="expiring"?"warn":s==="none"?"no":"bad"}">${t("st_"+s)}</span>`;
 const fmtDate=d=>d?new Date(d).toLocaleDateString(st.lang==="fr"?"fr-FR":"en-GB",{day:"numeric",month:"short",year:"numeric"}):t("never");
 
 async function api(method,url,body){
@@ -97,13 +128,13 @@ $("l-en").setAttribute("aria-pressed",st.lang==="en");$("l-fr").setAttribute("ar
 const links=[["home",t("navLearn")]];
 if(st.ai)links.push(["tutor",t("navTutor")]);
 if(st.user){links.push(["team",t("navTeam")]);links.push(["account",t("navAccount")])}else links.push(["signin",t("navSignin")]);
-const cur={module:"home",risk:"home",hier:"home",field:"home",cards:"home",signup:"signin",cert:"account"}[view]||view;
+const cur={module:"home",risk:"home",hier:"home",field:"home",cards:"home",signup:"signin",cert:"account",refresh:"account"}[view]||view;
 $("nav").innerHTML=links.map(([h,l])=>`<a href="#${h}" ${cur===h?'aria-current="page"':""}>${esc(l)}</a>`).join("");
 $("hero").classList.toggle("hide",view!=="home");
 $("heroT").textContent=t("heroT");$("heroP").textContent=t("heroP");
 $("p-agent").textContent=t("pAgent");$("p-con").textContent=t("pCon");
 $("p-agent").setAttribute("aria-pressed",st.path==="agent");$("p-con").setAttribute("aria-pressed",st.path==="contractor");
-$("progL").textContent=t("progL");
+$("progL").textContent=t("progL");$("footCheck").textContent=t("footerCheck");
 const ms=st.modules,n=ms.filter(m=>st.passed.includes(m.id)).length,p=ms.length?Math.round(n/ms.length*100):0;
 $("pct").textContent=p+"%";$("meter").style.width=p+"%";
 $("progTxt").textContent=st.user?`${n} ${t("of")} ${ms.length} ${t("modsDone")}`:(st.lang==="fr"?"Connectez-vous pour enregistrer votre progression.":"Sign in to save your progress.");
@@ -122,7 +153,9 @@ const tools=[
 ["field",`<svg viewBox="0 0 56 40" aria-hidden="true"><path d="M28 2 54 38H2z" fill="#f2c94c"/><path d="M26 14h4v13h-4zM26 30h4v4h-4z" fill="#14201c"/></svg>`,"tField","tFieldD"],
 ["cards",`<svg viewBox="0 0 56 40" aria-hidden="true"><rect x="10" y="6" width="38" height="28" rx="4" fill="var(--mal2)"/><rect x="4" y="10" width="38" height="28" rx="4" fill="var(--cu)"/></svg>`,"tCards","tCardsD"]];
 if(st.ai)tools.unshift(["tutor",`<svg viewBox="0 0 56 40" aria-hidden="true"><path d="M4 6h40a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H20l-9 8v-8H4z" fill="#eef6f1"/><circle cx="16" cy="18" r="3" fill="#0f4a3c"/><circle cx="26" cy="18" r="3" fill="#0f4a3c"/><circle cx="36" cy="18" r="3" fill="#0f4a3c"/></svg>`,"tTutor","tTutorD"]);
+const due=st.certs.filter(c=>c.status==="expired"||c.status==="expiring");
 app.innerHTML=`<div class="wrap">
+${due.map(c=>`<div class="panel row" style="margin:0 0 22px;border-color:${c.status==="expired"?"var(--red)":"#c98a12"}"><span><b>${t(c.path)}</b> · ${c.status==="expired"?t("bannerExp"):t("bannerSoon")+" "+fmtDate(c.expires_at)+"."}</span><a class="btnlink btn" href="#refresh-${c.path}">${t("refreshB")}</a></div>`).join("")}
 <div class="sechead"><h2>${t("pitT")}</h2><span class="muted">${ms.length} ${t("benches")}</span></div>
 <ol class="pit">${ms.map((m,i)=>{const d=st.passed.includes(m.id);return `<li class="bench${d?" done":""}" style="--d:${i}"><button data-mod="${m.id}"><span class="num">${d?"✓":i+1}</span><span><h3>${esc(L(m.t))}</h3><small>${esc(L(m.s))}</small></span>${next&&next.id===m.id?`<span class="here">${truck}${t("here")}</span>`:""}</button></li>`}).join("")}</ol>
 <p class="note">${t("copyNote")}</p>
@@ -209,7 +242,19 @@ function vSignin(){
 app.innerHTML=`<div class="view"><h2>${t("signinT")}</h2><form class="panel" id="fSignin" novalidate>
 <label for="si-email">${t("email")}</label><input id="si-email" type="email" autocomplete="email" required>
 <label for="si-pw">${t("passwordIn")}</label><input id="si-pw" type="password" autocomplete="current-password" required>
-<div class="err" id="si-err"></div><div class="row"><a href="#signup">${t("noAcc")}</a><button class="btn">${t("signinT")}</button></div></form></div>`;
+<p style="margin:12px 0 0"><a href="#forgot">${t("forgot")}</a></p><div class="err" id="si-err"></div><div class="row"><a href="#signup">${t("noAcc")}</a><button class="btn">${t("signinT")}</button></div></form></div>`;
+}
+function vForgot(){
+app.innerHTML=`<div class="view"><h2>${t("forgotT")}</h2><form class="panel" id="fForgot" novalidate><p class="muted" style="margin-top:0">${t("forgotP")}</p>
+<label for="fg-email">${t("email")}</label><input id="fg-email" type="email" autocomplete="email">
+<div class="err" id="fg-err"></div><div id="fg-msg"></div><div class="row"><a href="#signin">${t("signinT")}</a><button class="btn">${t("sendLink")}</button></div></form>
+<p class="muted" style="margin-top:14px">${t("forgotAdmin")}</p></div>`;
+}
+let resetToken="";
+function vReset(){
+app.innerHTML=`<div class="view"><h2>${t("resetT")}</h2><form class="panel" id="fReset" novalidate>
+<label for="rs-pw">${t("newPw")}</label><input id="rs-pw" type="password" autocomplete="new-password" minlength="8">
+<div class="err" id="rs-err"></div><div class="row"><a href="#forgot">${t("forgot")}</a><button class="btn">${t("setPw")}</button></div></form></div>`;
 }
 let suPath=null;
 function vSignup(){
@@ -256,10 +301,27 @@ app.innerHTML=`<div class="wrap">
 <div class="panel" style="margin-bottom:22px"><h3 style="font-size:22px">${t("inviteT")}</h3><p class="muted" style="margin:6px 0">${t("inviteP")}</p>
 <div class="row" style="margin-top:6px"><span class="code">${esc(d.org.invite_code)}</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button id="copyLink" data-link="${esc(link)}">${t("copy")}</button><button id="newCode">${t("newCode")}</button></span></div>
 <p style="font-size:14px;overflow-wrap:anywhere" class="muted">${esc(link)}</p></div>
+<div id="rl-box"></div>
 <div class="scroll"><table class="stack"><thead><tr><th>${t("colName")}</th><th>${t("colPath")}</th><th>${t("colProg")}</th><th>${t("colCert")}</th><th>${t("colLast")}</th><th>${t("colRole")}</th><th></th></tr></thead><tbody>
-${mem.map(m=>{const p=pct(m),c=certOf(m),me=m.id===st.user.id;return `<tr><td data-l="${t("colName")}"><b>${esc(m.name)}</b><br><span class="muted" style="font-size:14px">${esc(m.email)}</span></td><td data-l="${t("colPath")}">${t(m.path)}</td><td data-l="${t("colProg")}"><span style="display:flex;gap:8px;align-items:center"><span class="minibar"><i style="width:${p}%"></i></span><span style="white-space:nowrap">${p}%</span></span></td><td data-l="${t("colCert")}">${c?`<a class="pill" href="#cert-${esc(c.code)}">${esc(c.code)}</a>`:`<span class="pill no">${t("none")}</span>`}</td><td data-l="${t("colLast")}" style="white-space:nowrap">${fmtDate(m.last_seen)}</td><td data-l="${t("colRole")}">${t(m.role)}</td><td>${me?"":`<span style="display:flex;gap:6px;flex-wrap:wrap"><button class="act" data-role="${m.id}" data-to="${m.role==="admin"?"member":"admin"}">${m.role==="admin"?t("makeMember"):t("makeAdmin")}</button><button class="act" data-rm="${m.id}">${t("remove")}</button></span>`}</td></tr>`}).join("")}
+${mem.map(m=>{const p=pct(m),c=certOf(m),me=m.id===st.user.id;return `<tr><td data-l="${t("colName")}"><b>${esc(m.name)}</b><br><span class="muted" style="font-size:14px">${esc(m.email)}</span></td><td data-l="${t("colPath")}">${t(m.path)}</td><td data-l="${t("colProg")}"><span style="display:flex;gap:8px;align-items:center"><span class="minibar"><i style="width:${p}%"></i></span><span style="white-space:nowrap">${p}%</span></span></td><td data-l="${t("colCert")}">${c?`<a class="pill ${c.status==="valid"?"":c.status==="expiring"?"warn":"bad"}" href="#cert-${esc(c.code)}" title="${t("st_"+c.status)} · ${t("expires")} ${fmtDate(c.expires_at)}">${esc(c.code)}</a>`:`<span class="pill no">${t("none")}</span>`}</td><td data-l="${t("colLast")}" style="white-space:nowrap">${fmtDate(m.last_seen)}</td><td data-l="${t("colRole")}">${t(m.role)}</td><td>${me?"":`<span style="display:flex;gap:6px;flex-wrap:wrap"><button class="act" data-role="${m.id}" data-to="${m.role==="admin"?"member":"admin"}">${m.role==="admin"?t("makeMember"):t("makeAdmin")}</button><button class="act" data-rlink="${m.id}" data-name="${esc(m.name)}">${t("resetLink")}</button><button class="act" data-rm="${m.id}">${t("remove")}</button></span>`}</td></tr>`}).join("")}
 </tbody></table></div><div class="err" id="t-err"></div>
-<p style="margin-top:18px"><button id="leave">${t("leave")}</button></p></div>`;
+<div id="links"><p class="muted">${t("thinking")}</p></div>
+<p style="margin-top:28px"><button id="leave">${t("leave")}</button></p></div>`;
+renderLinks(d.org);
+}
+async function renderLinks(org){
+let L1,C1;try{[L1,C1]=await Promise.all([api("GET","/api/orgs/links"),api("GET","/api/orgs/contractors")])}catch(e){if($("links"))$("links").innerHTML=`<p class="err">${errText(e)}</p>`;return}
+if(!$("links"))return;
+const pend=L1.asMine.filter(l=>l.status==="pending");
+let h=`<div class="sechead" style="margin-top:40px"><h2>${t("contrT")}</h2></div>
+<div class="panel" style="margin-bottom:16px"><h3 style="font-size:20px">${t("partnerT")}</h3><p class="muted" style="margin:6px 0">${t("partnerP")}</p><span class="code">${esc(org.partner_code||"")}</span></div>`;
+if(pend.length)h+=`<div class="panel" style="margin-bottom:16px;border-color:#c98a12"><h3 style="font-size:20px">${t("pendingT")}</h3>${pend.map(l=>`<div class="row" style="margin-top:10px"><span><b>${esc(l.name)}</b><br><span class="muted">${fmtDate(l.created_at)}</span></span><span style="display:flex;gap:8px"><button class="btn" data-approve="${l.id}">${t("approve")}</button><button data-unlink="${l.id}">${t("decline")}</button></span></div>`).join("")}</div>`;
+if(!C1.length)h+=`<p class="muted">${t("contrNone")}</p>`;
+else h+=`<div class="scroll"><table class="stack"><thead><tr><th>${t("company")}</th><th>${t("workers")}</th><th>${t("st_valid")}</th><th>${t("st_expiring")}</th><th>${t("st_expired")}</th><th>${t("st_none")}</th><th></th></tr></thead><tbody>${C1.map(c=>`<tr><td data-l="${t("company")}"><b>${esc(c.name)}</b></td><td data-l="${t("workers")}">${c.workers.length}</td><td data-l="${t("st_valid")}" style="color:var(--ok);font-weight:700">${c.valid}</td><td data-l="${t("st_expiring")}">${c.expiring}</td><td data-l="${t("st_expired")}" style="color:var(--red);font-weight:700">${c.expired}</td><td data-l="${t("st_none")}">${c.none}</td><td><button class="act" data-unlink="${c.link_id}">${t("disconnect")}</button></td></tr>
+<tr><td colspan="7" style="border-bottom:2px solid var(--line)"><details><summary>${t("details")}</summary>${c.workers.map(w=>`<div class="row" style="margin:8px 0"><span>${esc(w.name)} <span class="muted">· ${t(w.path)}</span></span><span>${pill(w.status)} ${w.cert?`<a href="#cert-${esc(w.cert.code)}" style="font-size:14px">${t("expires")} ${fmtDate(w.cert.expires_at)}</a>`:""}</span></div>`).join("")||`<p class="muted">—</p>`}</details></td></tr>`).join("")}</tbody></table></div>`;
+h+=`<div class="sechead" style="margin-top:40px"><h2>${t("minesT")}</h2></div><form class="panel" id="fLink" novalidate><p class="muted" style="margin-top:0">${t("minesP")}</p><label for="lk-code">${t("partnerCode")}</label><input id="lk-code" maxlength="20" style="text-transform:uppercase"><div class="err" id="lk-err"></div><div class="row"><span></span><button class="btn">${t("linkB")}</button></div></form>
+${L1.asContractor.map(l=>`<div class="panel row" style="margin-top:10px"><span><b>${esc(l.name)}</b> <span class="pill ${l.status==="active"?"":"warn"}">${t(l.status==="active"?"active":"pending")}</span></span><button class="act" data-unlink="${l.id}">${t("disconnect")}</button></div>`).join("")}`;
+$("links").innerHTML=h;
 }
 
 /* ---------- account ---------- */
@@ -271,7 +333,11 @@ app.innerHTML=`<div class="view"><h2>${t("accountT")}</h2><form class="panel" id
 <p class="muted" style="margin:14px 0 0">${esc(st.user.email)}${st.user.org_name?" · "+esc(st.user.org_name):""}</p>
 <div class="row"><span class="muted" id="a-msg"></span><button class="btn">${t("save")}</button></div></form>
 <h3 style="font-size:24px;margin:28px 0 12px">${t("certsT")}</h3>
-${st.certs.length?st.certs.map(c=>`<div class="panel row" style="margin:0 0 10px"><span><b>${t(c.path)}</b> · ${fmtDate(c.issued_at)}<br><span class="muted">${esc(c.code)}</span></span><a class="btnlink btn" href="#cert-${esc(c.code)}">${t("view")}</a></div>`).join(""):`<p class="muted">${t("noCerts")}</p>`}
+${st.certs.length?st.certs.map(c=>`<div class="panel row" style="margin:0 0 10px"><span><b>${t(c.path)}</b> ${pill(c.status)}<br><span class="muted">${esc(c.code)} · ${t("expires")} ${fmtDate(c.expires_at)}</span></span><span style="display:flex;gap:8px;flex-wrap:wrap">${c.status!=="valid"?`<a class="btnlink btn" href="#refresh-${c.path}">${t("refreshB")}</a>`:""}<a class="btnlink" href="#cert-${esc(c.code)}">${t("view")}</a></span></div>`).join(""):`<p class="muted">${t("noCerts")}</p>`}
+<form class="panel" id="fPw" novalidate style="margin-top:28px"><h3 style="font-size:22px">${t("pwT")}</h3>
+<label for="pw-cur">${t("curPw")}</label><input id="pw-cur" type="password" autocomplete="current-password">
+<label for="pw-new">${t("newPw")}</label><input id="pw-new" type="password" autocomplete="new-password" minlength="8">
+<div class="row"><span class="muted" id="pw-msg"></span><button class="btn">${t("save")}</button></div></form>
 <p style="margin-top:28px"><button id="signout">${t("signout")}</button></p></div>`;
 }
 
@@ -279,14 +345,42 @@ ${st.certs.length?st.certs.map(c=>`<div class="panel row" style="margin:0 0 10px
 async function vCert(code){
 app.innerHTML=`<div class="view"><p class="muted">${t("thinking")}</p></div>`;
 let c;try{c=await api("GET","/api/certs/verify/"+encodeURIComponent(code))}catch(e){app.innerHTML=`<div class="view"><h2>${t("certT")}</h2><p class="err">${t("certMissing")}</p></div>`;return}
-const url=location.origin+"/#cert-"+c.code;
+const url=location.origin+"/#check-"+c.code;
 app.innerHTML=`<div class="view" style="max-width:900px"><div class="cert"><svg width="56" height="56" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 22h24v4H3z" fill="#e08850"/><path d="M6 22a9 9 0 0 1 18 0" fill="#f2c94c"/><path d="M14 9h2v5h-2z" fill="#0f4a3c"/></svg>
 <h1>${t("certT")}</h1><p style="margin:18px 0 0">${t("certFor")}</p><div class="name">${esc(c.holder_name)}</div>
 <p style="max-width:52ch;margin:0 auto">${t("certDid")} <b>${t(c.path)}</b> ${t("certPath")}</p>
-<p style="margin-top:22px">${c.org_name?`${t("certOrg")}: <b>${esc(c.org_name)}</b> · `:""}${t("certDate")} ${fmtDate(c.issued_at)}</p>
-<p style="margin:18px 0 4px">${t("certCode")}</p><div class="vcode">${esc(c.code)}</div><p style="font-size:14px;margin-top:8px;overflow-wrap:anywhere">${t("certVerify")} ${esc(url)}</p>
+<p style="margin-top:22px">${c.org_name?`${t("certOrg")}: <b>${esc(c.org_name)}</b> · `:""}${t("certDate")} ${fmtDate(c.renewed_at||c.issued_at)} · ${t("expires")} ${fmtDate(c.expires_at)}</p>
+<p class="noprint" style="margin:6px 0 0">${pill(c.status)}</p>
+<div class="certfoot"><img src="/api/certs/${encodeURIComponent(c.code)}/qr.svg" width="132" height="132" alt="${t("qrNote")}"><div><p style="margin:0 0 4px">${t("certCode")}</p><div class="vcode">${esc(c.code)}</div><p style="font-size:14px;margin:8px 0 0;overflow-wrap:anywhere">${t("qrNote")} · ${esc(url)}</p></div></div>
 <p style="font-size:13px;color:#55635d;margin-top:18px">${t("certNote")}</p></div>
 <div class="row noprint"><a class="btnlink" href="#${st.user?"account":"home"}">← ${st.user?t("navAccount"):t("navLearn")}</a><button class="btn" id="print">${t("print")}</button></div></div>`;
+}
+
+/* ---------- gate check (public) ---------- */
+async function vCheck(code){
+const form=`<form class="panel" id="fCheck" novalidate style="margin-top:22px"><label for="ck-code">${t("certCode")}</label><input id="ck-code" maxlength="20" autocomplete="off" style="text-transform:uppercase;font-size:20px;letter-spacing:.06em"><div class="row"><span></span><button class="btn">${t("checkB")}</button></div></form>`;
+if(!code){app.innerHTML=`<div class="view"><h2>${t("checkT")}</h2><p class="muted">${t("checkP")}</p>${form}</div>`;return}
+app.innerHTML=`<div class="view"><p class="muted">${t("thinking")}</p></div>`;
+let c=null;try{c=await api("GET","/api/certs/verify/"+encodeURIComponent(code))}catch(e){if(e.error!=="not_found"){app.innerHTML=`<div class="view"><p class="err">${errText(e)}</p></div>`;return}}
+const s=c?c.status:"none";
+const col={valid:"var(--ok)",expiring:"#c98a12",expired:"var(--red)",none:"var(--red)"}[s];
+app.innerHTML=`<div class="view"><div class="crumb">${t("checkT")}</div>
+<div class="gate" style="background:${col}"><div class="gs">${s==="valid"||s==="expiring"?"✓":"✕"}</div><h2>${t("gate_"+s)}</h2>${c?`<div class="gname">${esc(c.holder_name)}</div><p>${t(c.path)}${c.org_name?" · "+esc(c.org_name):""}</p><p>${t("expires")} ${fmtDate(c.expires_at)} · ${esc(c.code)}</p>`:`<p>${esc(code.toUpperCase())}</p>`}</div>
+<h3 style="font-size:20px;margin-top:22px">${t("checkAnother")}</h3>${form}</div>`;
+}
+
+/* ---------- refresher ---------- */
+let rf={path:null,data:null,picks:[],res:null,err:""};
+async function vRefresh(p){
+if(!st.user){location.hash="#signin";return}
+if(rf.path!==p||!rf.data){rf={path:p,data:null,picks:[],res:null,err:""};app.innerHTML=`<div class="view"><p class="muted">${t("thinking")}</p></div>`;
+try{rf.data=await api("GET","/api/refresher/"+p)}catch(e){app.innerHTML=`<div class="view"><h2>${t("refreshT")}</h2><p class="err">${errText(e)}</p><a class="btnlink" href="#account">← ${t("navAccount")}</a></div>`;return}}
+const d=rf.data,r=rf.res;
+let h=`<div class="view"><a class="btnlink back" href="#account">← ${t("navAccount")}</a><div class="crumb">${t(p)} · ${t("expires")} ${fmtDate(d.expires_at)}</div><h2>${t("refreshT")}</h2><p class="muted">${t("refreshP")}</p>`;
+h+=d.q.map((x,qi)=>`<div class="q"><div class="muted" style="font-size:14px">${esc(L(x.module))}</div><h3>${qi+1}. ${esc(L(x.q[0]))}</h3><div class="opts">${x.q[1].map((o,oi)=>{let cls="";if(r){cls=oi===r.results[qi].answer?"right":(oi===rf.picks[qi]?"wrong":"")}return `<button data-rq="${qi}" data-o="${oi}" class="${cls}" aria-pressed="${rf.picks[qi]===oi}" ${r?"disabled":""}>${esc(L(o))}</button>`}).join("")}</div>${r?`<div class="why">${esc(L(r.results[qi].why))}</div>`:""}</div>`).join("");
+if(!r)h+=`<div class="err">${esc(rf.err)}</div><div class="row"><span></span><button class="btn" id="rfSubmit">${t("submit")}</button></div>`;
+else h+=`<div class="panel"><div class="score">${r.score}/${r.total}</div><p>${r.passed?t("renewed")+" "+fmtDate(r.cert.expires_at)+".":t("refreshFail")}</p><div class="row">${r.passed?`<a class="btnlink btn" href="#cert-${esc(r.cert.code)}">${t("view")}</a>`:`<button id="rfRetry">${t("retry")}</button>`}</div></div>`;
+app.innerHTML=h+"</div>";
 }
 
 /* ---------- tutor ---------- */
@@ -317,6 +411,11 @@ const h=decodeURIComponent(location.hash.slice(1));
 let view="home";
 if(h.startsWith("module-")){view="module";vModule(h.slice(7))}
 else if(h.startsWith("cert-")){view="cert";vCert(h.slice(5))}
+else if(h.startsWith("check")){view="check";vCheck(h.slice(6))}
+else if(h.startsWith("refresh-")){view="refresh";rf={path:null,data:null,picks:[],res:null,err:""};vRefresh(h.slice(8))}
+else if(h.startsWith("reset-")){resetToken=h.slice(6);location.replace("#reset");return}
+else if(h==="reset"){view="signin";resetToken?vReset():location.replace("#forgot")}
+else if(h==="forgot"){view="signin";vForgot()}
 else if(h.startsWith("join-")){pendingInvite=h.slice(5).toUpperCase();location.replace("#"+(st.user?"team":"signup"));return}
 else if(h==="risk"){view=h;vRisk()}else if(h==="hier"){view=h;vHier()}else if(h==="field"){view=h;vField()}else if(h==="cards"){view=h;vCards()}
 else if(h==="signin"){view=h;st.user?location.replace("#account"):vSignin()}
@@ -370,6 +469,13 @@ if(id==="leave"){try{const r=await api("POST","/api/orgs/leave");st.user=r.user;
 // account
 if(id==="signout"){await api("POST","/api/auth/logout").catch(()=>{});st.user=null;st.passed=[];st.certs=[];chat.msgs=[];go("home");return}
 if(id==="print"){window.print();return}
+if(b.dataset.rq!==undefined&&!rf.res){rf.picks[+b.dataset.rq]=+b.dataset.o;vRefresh(rf.path);return}
+if(id==="rfRetry"){rf.picks=[];rf.res=null;vRefresh(rf.path);window.scrollTo(0,0);return}
+if(id==="rfSubmit"){if(rf.picks.filter(x=>x!==undefined).length<rf.data.q.length){rf.err=t("answerAll");vRefresh(rf.path);return}
+b.disabled=true;try{rf.res=await api("POST","/api/refresher/"+rf.path,{answers:rf.picks});rf.err="";if(rf.res.passed){const i=st.certs.findIndex(c=>c.path===rf.path);if(i>=0)st.certs[i]=rf.res.cert}}catch(er){rf.err=errText(er)}vRefresh(rf.path);return}
+if(b.dataset.rlink){try{const r=await api("POST",`/api/orgs/members/${b.dataset.rlink}/reset-link`);$("rl-box").innerHTML=`<div class="panel" style="margin-bottom:16px;border-color:var(--cu)"><h3 style="font-size:20px">${t("resetLinkT")} ${esc(b.dataset.name)}</h3><p class="muted" style="margin:6px 0">${t("resetLinkP")}</p><p style="overflow-wrap:anywhere;font-size:14px">${esc(r.link)}</p><button id="copyLink" data-link="${esc(r.link)}">${t("copy")}</button></div>`;$("rl-box").scrollIntoView({block:"nearest"})}catch(er){$("t-err").textContent=errText(er)}return}
+if(b.dataset.approve){try{await api("POST",`/api/orgs/links/${b.dataset.approve}/approve`);vTeam()}catch(er){$("t-err").textContent=errText(er)}return}
+if(b.dataset.unlink){try{await api("DELETE","/api/orgs/links/"+b.dataset.unlink);vTeam()}catch(er){$("t-err").textContent=errText(er)}return}
 // tutor
 if(b.dataset.sug){askTutor(t(b.dataset.sug));return}
 });
@@ -384,6 +490,11 @@ if(f.id==="fSignup"){try{const r=await api("POST","/api/auth/signup",{name:val("
 if(f.id==="fOrg"){try{const r=await api("POST","/api/orgs",{name:val("o-name"),kind:val("o-kind")});st.user=r.user;vTeam()}catch(er){fail("o-err",er)}}
 if(f.id==="fJoin"){try{const r=await api("POST","/api/orgs/join",{code:val("j-code")});st.user=r.user;pendingInvite="";vTeam()}catch(er){fail("j-err",er)}}
 if(f.id==="fAcc"){try{const r=await api("PATCH","/api/me",{name:val("a-name"),path:st.path});st.user=r.user;await loadModules();header("account");$("a-msg").textContent=t("saved");btn.disabled=false}catch(er){$("a-msg").textContent=errText(er);btn.disabled=false}}
+if(f.id==="fForgot"){try{const r=await api("POST","/api/auth/forgot",{email:val("fg-email"),lang:st.lang});$("fg-err").textContent="";$("fg-msg").innerHTML=`<p class="why">${r.email?t("forgotSent"):t("forgotNoMail")}</p>`}catch(er){$("fg-err").textContent=errText(er)}if(btn)btn.disabled=false}
+if(f.id==="fReset"){try{const r=await api("POST","/api/auth/reset",{token:resetToken,password:val("rs-pw")});resetToken="";await afterAuth(r.user,"home")}catch(er){fail("rs-err",er)}}
+if(f.id==="fPw"){try{const r=await api("POST","/api/me/password",{current:val("pw-cur"),password:val("pw-new")});st.user=r.user;$("pw-msg").textContent=t("pwDone");$("pw-cur").value="";$("pw-new").value=""}catch(er){$("pw-msg").textContent=errText(er)}btn.disabled=false}
+if(f.id==="fCheck"){const c=val("ck-code").trim().toUpperCase();if(btn)btn.disabled=false;if(c)go("check-"+c)}
+if(f.id==="fLink"){try{await api("POST","/api/orgs/links",{code:val("lk-code")});vTeam()}catch(er){fail("lk-err",er)}}
 if(f.id==="fAsk"){const q=val("tq");if(btn)btn.disabled=false;askTutor(q)}
 });
 document.addEventListener("keydown",e=>{

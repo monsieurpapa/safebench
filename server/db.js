@@ -70,10 +70,39 @@ create table if not exists tutor_log (
   created_at timestamptz not null default now()
 );
 create index if not exists tutor_user_day on tutor_log(user_id, created_at);
+
+-- v1.1: password reset, certificate expiry, mine <-> contractor links
+alter table users add column if not exists password_changed_at timestamptz;
+alter table orgs add column if not exists partner_code text unique;
+alter table certificates add column if not exists expires_at timestamptz;
+alter table certificates add column if not exists renewed_at timestamptz;
+update certificates set expires_at = issued_at + interval '12 months' where expires_at is null;
+create table if not exists password_resets (
+  id serial primary key,
+  user_id integer not null references users(id) on delete cascade,
+  token_hash text not null unique,
+  created_by integer references users(id) on delete set null,
+  expires_at timestamptz not null,
+  used_at timestamptz,
+  created_at timestamptz not null default now()
+);
+create table if not exists org_links (
+  id serial primary key,
+  mine_org_id integer not null references orgs(id) on delete cascade,
+  contractor_org_id integer not null references orgs(id) on delete cascade,
+  status text not null default 'pending',
+  created_at timestamptz not null default now(),
+  approved_at timestamptz,
+  unique (mine_org_id, contractor_org_id)
+);
 `;
 
 export async function migrate() {
   await q(SCHEMA);
+  const missing = await q("select id from orgs where partner_code is null");
+  for (const r of missing.rows) {
+    await q("update orgs set partner_code=$1 where id=$2", ["P" + code(7), r.id]);
+  }
 }
 
 // The signing secret is created once and kept in the database, so nobody has to
