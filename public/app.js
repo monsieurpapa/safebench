@@ -92,12 +92,22 @@ pendingT:["Waiting for your approval","En attente de votre approbation"],approve
 minesT:["Mines and clients you work for","Mines et clients pour qui vous travaillez"],
 minesP:["Enter the partner code a mine gave you. Once they approve, they see your workers’ names, learning path and certificate status. They do not see emails or quiz answers.","Saisissez le code partenaire donné par la mine. Après approbation, elle voit les noms de vos travailleurs, leur parcours et l’état de leur certificat. Elle ne voit ni e-mails ni réponses aux quiz."],
 partnerCode:["Partner code","Code partenaire"],linkB:["Send request","Envoyer la demande"],pending:["Pending","En attente"],active:["Approved","Approuvé"],
+tClauses:["Clause guide","Guide des articles"],tClausesD:["Every ISO 45001 clause explained in plain words, with what auditors look for and a mining example.","Chaque article de l’ISO 45001 expliqué simplement, avec ce que vérifient les auditeurs et un exemple minier."],
+clausesP:["Plain-language explanations written by SafeBench. They help you understand the clauses but do not replace the official text.","Explications rédigées par SafeBench en mots simples. Elles aident à comprendre les articles mais ne remplacent pas le texte officiel."],
+cpAsks:["What it asks for","Ce qu’il demande"],cpAudit:["What auditors look for","Ce que vérifient les auditeurs"],cpMine:["On a mine site","Sur un site minier"],cpMods:["In your modules","Dans vos modules"],
+cpAnnex:["The lesson points to Annex A, the standard’s guidance on this clause. The explanation below covers the clause itself.","La leçon renvoie à l’annexe A, les recommandations de la norme pour cet article. L’explication ci-dessous porte sur l’article lui-même."],
+cpItem:["The lesson refers to item","La leçon renvoie au point"],cpOfficial:["Read the official text at ISO","Lire le texte officiel sur le site de l’ISO"],
+cpOfficialD:["ISO shows a free preview; the full standard is sold by ISO and national standards bodies.","L’ISO propose un aperçu gratuit ; la norme complète est vendue par l’ISO et les organismes nationaux."],
+cpDisc:["SafeBench’s explanation in plain words, not the text of the standard.","Explication de SafeBench en mots simples, pas le texte de la norme."],
+cpAsk:["Ask the tutor about this clause","Demander au tuteur sur cet article"],cpNone:["No module in your current path uses this clause yet.","Aucun module de votre parcours n’utilise encore cet article."],
+close:["Close","Fermer"],
+grp:{"0":["Introduction","Introduction"],"1":["Scope","Domaine d’application"],"3":["Terms and definitions","Termes et définitions"],"4":["4 · Context of the organization","4 · Contexte de l’organisme"],"5":["5 · Leadership and worker participation","5 · Leadership et participation"],"6":["6 · Planning","6 · Planification"],"7":["7 · Support","7 · Support"],"8":["8 · Operation","8 · Réalisation des activités"],"9":["9 · Performance evaluation","9 · Évaluation des performances"],"10":["10 · Improvement","10 · Amélioration"]},
 qrNote:["Scan to check this certificate","Scannez pour vérifier ce certificat"],details:["See workers","Voir les travailleurs"],E_network:["Connection problem. Check your network and try again.","Problème de connexion. Vérifiez votre réseau et réessayez."]
 };
 const $=id=>document.getElementById(id);
 const app=$("app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const st={lang:"en",path:"agent",user:null,passed:[],certs:[],modules:[],ai:false,loaded:false};
+const st={lang:"en",path:"agent",user:null,passed:[],certs:[],modules:[],ai:false,loaded:false,clauses:{},isoUrl:""};
 try{const s=JSON.parse(localStorage.getItem("safebench-prefs")||"null");if(s){if(s.lang)st.lang=s.lang;if(s.path)st.path=s.path}}catch(e){}
 const savePrefs=()=>{try{localStorage.setItem("safebench-prefs",JSON.stringify({lang:st.lang,path:st.path}))}catch(e){}};
 const li=()=>st.lang==="fr"?1:0;
@@ -151,7 +161,8 @@ const tools=[
 ["risk",`<svg viewBox="0 0 56 40" aria-hidden="true"><g fill="var(--ok)"><rect x="0" y="28" width="10" height="10"/><rect x="12" y="28" width="10" height="10"/></g><g fill="#e8b23a"><rect x="24" y="28" width="10" height="10"/><rect x="12" y="16" width="10" height="10"/></g><g fill="var(--red)"><rect x="36" y="4" width="10" height="10"/><rect x="24" y="4" width="10" height="10"/><rect x="36" y="16" width="10" height="10"/></g></svg>`,"tRisk","tRiskD"],
 ["hier",`<svg viewBox="0 0 56 40" aria-hidden="true"><path d="M4 4h48l-6 7H10z" fill="var(--ok)"/><path d="M10 13h36l-5 7H15z" fill="var(--mal2)"/><path d="M15 22h26l-4 7H19z" fill="#e8b23a"/><path d="M19 31h18l-3 7H22z" fill="var(--red)"/></svg>`,"tHier","tHierD"],
 ["field",`<svg viewBox="0 0 56 40" aria-hidden="true"><path d="M28 2 54 38H2z" fill="#f2c94c"/><path d="M26 14h4v13h-4zM26 30h4v4h-4z" fill="#14201c"/></svg>`,"tField","tFieldD"],
-["cards",`<svg viewBox="0 0 56 40" aria-hidden="true"><rect x="10" y="6" width="38" height="28" rx="4" fill="var(--mal2)"/><rect x="4" y="10" width="38" height="28" rx="4" fill="var(--cu)"/></svg>`,"tCards","tCardsD"]];
+["cards",`<svg viewBox="0 0 56 40" aria-hidden="true"><rect x="10" y="6" width="38" height="28" rx="4" fill="var(--mal2)"/><rect x="4" y="10" width="38" height="28" rx="4" fill="var(--cu)"/></svg>`,"tCards","tCardsD"],
+["clauses",`<svg viewBox="0 0 56 40" aria-hidden="true"><rect x="6" y="3" width="30" height="34" rx="3" fill="var(--mal2)"/><path d="M11 11h20M11 17h20M11 23h14" stroke="#fff" stroke-width="2.5"/><rect x="38" y="3" width="14" height="34" rx="3" fill="var(--cu)"/></svg>`,"tClauses","tClausesD"]];
 if(st.ai)tools.unshift(["tutor",`<svg viewBox="0 0 56 40" aria-hidden="true"><path d="M4 6h40a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H20l-9 8v-8H4z" fill="#eef6f1"/><circle cx="16" cy="18" r="3" fill="#0f4a3c"/><circle cx="26" cy="18" r="3" fill="#0f4a3c"/><circle cx="36" cy="18" r="3" fill="#0f4a3c"/></svg>`,"tTutor","tTutorD"]);
 const due=st.certs.filter(c=>c.status==="expired"||c.status==="expiring");
 app.innerHTML=`<div class="wrap">
@@ -178,7 +189,7 @@ let h=`<div class="view"><a class="btnlink back" href="#home">${t("back")}</a><d
 if(ms.mode==="l"){
 const c=m.c[ms.step],body=L(c[1]);
 h+=`<div class="steps">${m.c.map((_,i)=>`<i class="${i<=ms.step?"on":""}"></i>`).join("")}<i></i></div>
-<article class="panel lesson"><div class="muted" style="font-size:14px">${t("lesson")} ${ms.step+1}/${m.c.length}</div><h3>${esc(L(c[0]))}</h3><div>${body.startsWith("<")?body:"<p>"+body+"</p>"}</div><span class="ref">ISO 45001 · ${esc(c[2])}</span></article>
+<article class="panel lesson"><div class="muted" style="font-size:14px">${t("lesson")} ${ms.step+1}/${m.c.length}</div><h3>${esc(L(c[0]))}</h3><div>${body.startsWith("<")?body:"<p>"+body+"</p>"}</div>${refChips(c[2])}</article>
 <div class="row"><button id="mPrev" ${ms.step?"":"disabled"}>${t("prev")}</button>${ms.step<m.c.length-1?`<button class="btn" id="mNext">${t("next")}</button>`:`<button class="btn" id="mQuiz">${t("toQuiz")}</button>`}</div>`;
 if(st.ai)h+=`<p style="margin-top:20px"><a href="#tutor" data-tutormod="${m.id}">${t("askAbout")} →</a></p>`;
 }else{
@@ -356,6 +367,56 @@ app.innerHTML=`<div class="view" style="max-width:900px"><div class="cert"><svg 
 <div class="row noprint"><a class="btnlink" href="#${st.user?"account":"home"}">← ${st.user?t("navAccount"):t("navLearn")}</a><button class="btn" id="print">${t("print")}</button></div></div>`;
 }
 
+/* ---------- clause guide ---------- */
+// Turns a lesson reference such as "6.1.2.2, 6.1.3", "A.8.1.4.2", "8.2 e" or "4.1–4.3" into clause ids.
+function parseRefs(str){
+const out=[];
+String(str).split(",").map(x=>x.trim()).filter(Boolean).forEach(tok=>{
+const annex=/^A\./.test(tok);let core=tok.replace(/^A\./,"");
+const item=(core.match(/\s+([a-z])\)?$/)||[])[1]||"";core=core.replace(/\s+[a-z]\)?$/,"");
+const range=core.match(/^(\d+(?:\.\d+)*)\.(\d+)\s*[–-]\s*(?:\d+(?:\.\d+)*\.)?(\d+)$/);
+if(range){for(let i=+range[2];i<=+range[3];i++)out.push({id:resolveClause(range[1]+"."+i),label:range[1]+"."+i,annex,item:""});out[out.length-1].label=out[out.length-1].label;return}
+out.push({id:resolveClause(core),label:tok,annex,item});
+});
+return out.filter(x=>x.id);
+}
+function resolveClause(id){
+let k=id;while(k){if(st.clauses[k])return k;if(!k.includes("."))break;k=k.slice(0,k.lastIndexOf("."))}
+return st.clauses[id]?id:null;
+}
+function refChips(str){
+const refs=parseRefs(str);
+if(!refs.length)return `<span class="ref">ISO 45001 · ${esc(str)}</span>`;
+return `<div class="refs">${refs.map(r=>`<button class="ref" data-clause="${esc(r.id)}" data-annex="${r.annex?1:""}" data-item="${esc(r.item)}" aria-expanded="false">ISO 45001 · ${esc(r.label)}</button>`).join("")}</div>`;
+}
+let cpTrigger=null;
+function openClause(id,opts={}){
+const c=st.clauses[id];if(!c)return;
+const mods=st.modules.filter(m=>m.c.some(card=>parseRefs(card[2]).some(r=>r.id===id)));
+$("cp-kicker").textContent="ISO 45001:2018";
+$("cpClose").setAttribute("aria-label",t("close"));
+$("cp-body").innerHTML=`<div class="num2">${esc(id)}</div><h2 id="cp-title">${esc(L(c.t))}</h2>
+${opts.annex?`<p class="annex">${t("cpAnnex")}</p>`:""}${opts.item?`<p class="annex">${t("cpItem")} ${esc(opts.item)}).</p>`:""}
+<h3>${t("cpAsks")}</h3><p>${esc(L(c.r))}</p>
+<h3>${t("cpAudit")}</h3><p>${esc(L(c.e))}</p>
+<h3>${t("cpMine")}</h3><p>${esc(L(c.x))}</p>
+<h3>${t("cpMods")}</h3>${mods.length?`<div class="mods">${mods.map(m=>`<a href="#module-${m.id}">${esc(L(m.t))}</a>`).join("")}</div>`:`<p class="muted">${t("cpNone")}</p>`}
+${st.ai&&st.user?`<p style="margin-top:18px"><button class="btn" data-askclause="${esc(id)}">${t("cpAsk")}</button></p>`:""}
+<h3>${t("cpOfficial")}</h3><p><a href="${esc(st.isoUrl)}" target="_blank" rel="noopener">iso.org · ISO 45001:2018</a></p><p class="muted" style="font-size:14px;margin-top:4px">${t("cpOfficialD")}</p>
+<p class="disc">${t("cpDisc")}</p>`;
+const p=$("cpanel");p.hidden=false;document.body.classList.add("with-panel");p.scrollTop=0;
+document.querySelectorAll("button.ref").forEach(b=>b.setAttribute("aria-expanded",b.dataset.clause===id&&b===opts.trigger));
+cpTrigger=opts.trigger||null;$("cpClose").focus({preventScroll:true});
+}
+function closeClause(){const p=$("cpanel");if(p.hidden)return;p.hidden=true;document.body.classList.remove("with-panel");document.querySelectorAll('button.ref[aria-expanded="true"]').forEach(b=>b.setAttribute("aria-expanded","false"));if(cpTrigger&&document.contains(cpTrigger))cpTrigger.focus({preventScroll:true});cpTrigger=null}
+function vClauses(){
+const ids=Object.keys(st.clauses);
+const groups={};ids.forEach(id=>{const g=id.split(".")[0];(groups[g]=groups[g]||[]).push(id)});
+const order=["0","1","3","4","5","6","7","8","9","10"];
+app.innerHTML=`<div class="view"><a class="btnlink back" href="#home">${t("back")}</a><div class="crumb">ISO 45001:2018</div><h2>${t("tClauses")}</h2><p class="muted">${t("clausesP")}</p>
+${order.filter(g=>groups[g]).map(g=>`<div class="cgroup"><h3>${S2.grp[g][li()]}</h3><div class="clist">${groups[g].map(id=>`<button class="ref" data-clause="${id}" aria-expanded="false"><b>${id}</b>${esc(L(st.clauses[id].t))}</button>`).join("")}</div></div>`).join("")}</div>`;
+}
+
 /* ---------- gate check (public) ---------- */
 async function vCheck(code){
 const form=`<form class="panel" id="fCheck" novalidate style="margin-top:22px"><label for="ck-code">${t("certCode")}</label><input id="ck-code" maxlength="20" autocomplete="off" style="text-transform:uppercase;font-size:20px;letter-spacing:.06em"><div class="row"><span></span><button class="btn">${t("checkB")}</button></div></form>`;
@@ -408,6 +469,7 @@ chat.busy=false;if(location.hash==="#tutor")vTutor();
 /* ---------- router ---------- */
 function route(){
 const h=decodeURIComponent(location.hash.slice(1));
+closeClause();
 let view="home";
 if(h.startsWith("module-")){view="module";vModule(h.slice(7))}
 else if(h.startsWith("cert-")){view="cert";vCert(h.slice(5))}
@@ -417,6 +479,7 @@ else if(h.startsWith("reset-")){resetToken=h.slice(6);location.replace("#reset")
 else if(h==="reset"){view="signin";resetToken?vReset():location.replace("#forgot")}
 else if(h==="forgot"){view="signin";vForgot()}
 else if(h.startsWith("join-")){pendingInvite=h.slice(5).toUpperCase();location.replace("#"+(st.user?"team":"signup"));return}
+else if(h==="clauses"){view="home";vClauses()}
 else if(h==="risk"){view=h;vRisk()}else if(h==="hier"){view=h;vHier()}else if(h==="field"){view=h;vField()}else if(h==="cards"){view=h;vCards()}
 else if(h==="signin"){view=h;st.user?location.replace("#account"):vSignin()}
 else if(h==="signup"){view=h;st.user?location.replace("#team"):vSignup()}
@@ -432,6 +495,10 @@ async function afterAuth(user,dest){st.user=user;st.lang=user.lang;st.path=user.
 document.addEventListener("click",async e=>{
 const b=e.target.closest("button,a");if(!b)return;
 const id=b.id;
+if(b.dataset.clause){if(b.getAttribute("aria-expanded")==="true"){closeClause();return}openClause(b.dataset.clause,{annex:!!b.dataset.annex,item:b.dataset.item,trigger:b});return}
+if(id==="cpClose"){closeClause();return}
+if(b.dataset.askclause){const c=st.clauses[b.dataset.askclause];closeClause();chat.mod="";go("tutor");askTutor(st.lang==="fr"?`Explique-moi l’article ${b.dataset.askclause} de l’ISO 45001 (${c.t[1]}) avec un exemple minier.`:`Explain ISO 45001 clause ${b.dataset.askclause} (${c.t[0]}) with a mining example.`);return}
+if(b.closest("#cp-body")&&b.tagName==="A"&&b.getAttribute("href").startsWith("#"))closeClause();
 if(b.dataset.go){go(b.dataset.go);return}
 if(b.dataset.tutormod){chat.mod=b.dataset.tutormod;return}
 if(b.dataset.mod){ms={id:b.dataset.mod,mode:"l",step:0,picks:[],res:null,err:""};go("module-"+b.dataset.mod);return}
@@ -498,6 +565,7 @@ if(f.id==="fLink"){try{await api("POST","/api/orgs/links",{code:val("lk-code")})
 if(f.id==="fAsk"){const q=val("tq");if(btn)btn.disabled=false;askTutor(q)}
 });
 document.addEventListener("keydown",e=>{
+if(e.key==="Escape"&&!$("cpanel").hidden){closeClause();return}
 if(e.target.id==="tq"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();askTutor(e.target.value);return}
 if(location.hash==="#cards"){if(e.key==="ArrowRight"){cs={i:(cs.i+1)%FC.length,f:false};vCards()}if(e.key==="ArrowLeft"){cs={i:(cs.i-1+FC.length)%FC.length,f:false};vCards()}}
 });
@@ -505,6 +573,7 @@ window.addEventListener("hashchange",route);
 
 (async()=>{
 try{st.ai=(await api("GET","/api/config")).ai}catch(e){}
+try{const c=await api("GET","/api/clauses");st.clauses=c.clauses;st.isoUrl=c.url}catch(e){}
 await loadMe();
 try{await loadModules()}catch(e){app.innerHTML=`<p class="err">${errText(e)}</p>`;return}
 st.loaded=true;

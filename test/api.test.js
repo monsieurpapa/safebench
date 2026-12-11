@@ -193,3 +193,22 @@ if (process.env.DATABASE_URL) {
     assert.equal((await mine("GET", "/api/orgs/contractors")).body.length, 0);
   });
 }
+
+if (process.env.DATABASE_URL) {
+  const { CLAUSES } = await import("../server/clauses.js");
+  const { MODULES } = await import("../server/content.js");
+  const { test: t3 } = await import("node:test");
+  t3("clause guide: every entry complete in both languages, every lesson reference resolves", () => {
+    for (const [id, c] of Object.entries(CLAUSES)) {
+      for (const k of ["t", "r", "e", "x"]) {
+        assert.ok(Array.isArray(c[k]) && c[k][0] && c[k][1], `${id}.${k}`);
+      }
+    }
+    const resolve = (id) => { let k = id; while (k) { if (CLAUSES[k]) return k; if (!k.includes(".")) return null; k = k.slice(0, k.lastIndexOf(".")); } return null; };
+    for (const m of MODULES) for (const card of m.c) for (let tok of card[2].split(",")) {
+      tok = tok.trim().replace(/^A\./, "").replace(/\s+[a-z]\)?$/, "");
+      const ids = /[–-]/.test(tok) ? [tok.split(/\s*[–-]\s*/)[0]] : [tok];
+      for (const id of ids) assert.ok(resolve(id), `${m.id}: ${card[2]}`);
+    }
+  });
+}

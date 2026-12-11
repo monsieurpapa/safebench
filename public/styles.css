@@ -170,6 +170,29 @@ td .act{min-height:36px;padding:4px 10px;font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{font-size:15px;text-align:left}
 
+/* clause chips and side panel */
+.refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+button.ref{min-height:36px;padding:2px 10px;background:transparent;cursor:pointer;font:inherit;font-size:14px;font-weight:700}
+button.ref:hover{background:color-mix(in srgb,var(--mal2) 12%,var(--bg))}
+button.ref[aria-expanded=true]{background:var(--mal2);color:#fff;border-color:var(--mal2)}
+.cpanel{position:fixed;z-index:20;background:var(--bg);border-left:1.5px solid var(--line);box-shadow:-8px 0 24px rgb(0 0 0 / .12);overflow-y:auto;overscroll-behavior:contain;top:0;right:0;bottom:0;width:min(420px,100%);padding:18px 22px 28px}
+.cp-head{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-18px;background:var(--bg);padding:8px 0;margin-top:-8px}
+.cp-x{min-width:44px;font-size:18px}
+.cpanel h2{font-size:26px;margin:6px 0 4px}
+.cpanel .num2{font:800 15px Archivo,sans-serif;color:var(--cu)}
+.cpanel h3{font-size:16px;margin:18px 0 6px;color:var(--mal2)}
+.cpanel p{margin:0}
+.cpanel .annex{font-size:14px;background:var(--card);border-radius:10px;padding:8px 12px;margin-top:12px}
+.cpanel .mods{display:grid;gap:6px}
+.cpanel .disc{font-size:13px;color:var(--soft);margin-top:18px}
+@media(min-width:1100px){body.with-panel{padding-right:420px}}
+@media(max-width:1099px){.cpanel{top:auto;left:0;width:100%;max-height:78vh;border-left:0;border-top:1.5px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 24px rgb(0 0 0 / .18)}}
+.cgroup{margin-bottom:26px}
+.cgroup h3{font-size:20px;margin-bottom:8px}
+.clist{display:grid;gap:6px}
+.clist button{justify-content:flex-start;text-align:left;gap:10px}
+.clist b{font-family:Archivo,sans-serif;color:var(--cu);min-width:4.2em;display:inline-block}
+
 /* certificate */
 .cert{border:10px solid var(--mal);outline:2px solid var(--cu);outline-offset:-18px;padding:clamp(28px,6vw,64px);text-align:center;background:#fffdf8;color:#14201c;border-radius:6px}
 .cert h1{font-size:clamp(28px,5vw,44px);color:var(--mal)}

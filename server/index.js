@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { q, migrate, getSecret, code } from "./db.js";
 import { MODULES, modulesFor } from "./content.js";
 import { askTutor, aiEnabled } from "./tutor.js";
+import { CLAUSES, ISO_URL } from "./clauses.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
@@ -129,6 +130,7 @@ async function createReset(userId, createdBy, hours) {
 // ---------- public ----------
 app.get("/api/health", (req, res) => res.json({ ok: true }));
 app.get("/api/config", (req, res) => res.json({ ai: aiEnabled() }));
+app.get("/api/clauses", (req, res) => res.set("Cache-Control", "public, max-age=3600").json({ url: ISO_URL, clauses: CLAUSES }));
 
 app.get("/api/modules", (req, res) => {
   const p = PATHS.includes(req.query.path) ? req.query.path : "agent";
